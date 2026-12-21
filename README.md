@@ -7,7 +7,7 @@
 
 ### Screenwriting and songwriting, free and open source
 
-[![Version](https://img.shields.io/badge/version-0.9.0--beta-b22c2c)](https://github.com/nrvaa/terra-script/releases)
+[![Version](https://img.shields.io/badge/version-0.9.1--beta-b22c2c)](https://github.com/nrvaa/terra-script/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-web%20%7C%20Windows-lightgrey)](#download)
 [![Languages](https://img.shields.io/badge/UI-English%20%7C%20Indonesian-green)](#translations)
@@ -164,7 +164,7 @@ Prefer not to donate? Starring the repository, reporting bugs and telling other 
 
 ## Credits
 
-Built with [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com), [Tauri](https://tauri.app), [three.js](https://threejs.org) and [PDF.js](https://mozilla.github.io/pdf.js/).
+Built with [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com), [Tauri](https://tauri.app) and [PDF.js](https://mozilla.github.io/pdf.js/).
 
 Several UI elements are adapted from [Uiverse.io](https://uiverse.io) (MIT licensed), by Smit-Prajapati, mobinkakei, Galahhad, JustCode14, TamaniPhiri, alexruix and Amine-maker.
 

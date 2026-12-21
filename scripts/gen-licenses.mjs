@@ -25,7 +25,7 @@ function licenseTexts(dir) {
 }
 
 /* npm: only what ends up in the browser bundle. Astro and Tailwind are build tools. */
-const SHIPPED = ['three', 'pdfjs-dist', '@tauri-apps/plugin-dialog', '@tauri-apps/plugin-fs', '@tauri-apps/plugin-opener'];
+const SHIPPED = ['pdfjs-dist', '@tauri-apps/plugin-dialog', '@tauri-apps/plugin-fs', '@tauri-apps/plugin-opener'];
 const npmRoot = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 for (const d of Object.keys(npmRoot.dependencies)) if (d.startsWith('@fontsource/')) SHIPPED.push(d);
 const seen = new Set();

@@ -1,0 +1,538 @@
+/* ==================================================================== */
+/* Stanza — Apple-style layer                                            */
+/*                                                                       */
+/* Loaded last on every page, on top of global.css & friends:            */
+/*   1. design tokens (neutral greys, hairline borders, soft shadows)    */
+/*   2. typography (system UI font first, tight headlines)               */
+/*   3. controls (buttons, fields, menus, tabs, cards)                   */
+/*   4. "liquid glass" — ONLY on floating layers: menus, dialogs,        */
+/*      popovers, tooltips, toasts, the landing header. The writing      */
+/*      surface (.desk, .paper, .script, the sidebar) is never glass.    */
+/*   5. lighter effects (no WebGL, no glow filters, fewer animations)    */
+/* ==================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* 1. Tokens                                                           */
+/* ------------------------------------------------------------------ */
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #f2f2f5;
+  --border: rgb(0 0 0 / 0.1);
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --accent-fill: #b22c2c; /* filled buttons: white text sits on this */
+  --accent-soft: #f9ecec;
+  --paper: #ffffff;
+  --shadow: 0 0 0 0.5px rgb(0 0 0 / 0.05), 0 2px 6px rgb(0 0 0 / 0.05), 0 10px 30px rgb(0 0 0 / 0.07);
+  --paper-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.06), 0 14px 44px rgb(0 0 0 / 0.1);
+
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', Inter, ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* liquid glass */
+  --glass-bg: rgb(255 255 255 / 0.62);
+  --glass-strong: rgb(255 255 255 / 0.78);
+  --glass-line: rgb(255 255 255 / 0.65);
+  --glass-edge: rgb(0 0 0 / 0.08);
+  --glass-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 0 0 0.5px rgb(255 255 255 / 0.4) inset, 0 8px 32px rgb(20 20 30 / 0.14);
+  --glass-blur: blur(22px) saturate(180%);
+  --scrim: rgb(20 20 30 / 0.28);
+}
+:root.dark {
+  --bg: #0f0f11;
+  --surface: #1c1c1e;
+  --surface-2: #2a2a2d;
+  --border: rgb(255 255 255 / 0.11);
+  --text: #f5f5f7;
+  --muted: #9a9aa1;
+  --accent-fill: #c63d3d;
+  --accent-soft: #3a2323;
+  --paper: #1e1e20;
+  --shadow: 0 0 0 0.5px rgb(255 255 255 / 0.06), 0 2px 8px rgb(0 0 0 / 0.4), 0 12px 36px rgb(0 0 0 / 0.45);
+  --paper-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.08), 0 16px 48px rgb(0 0 0 / 0.5);
+
+  --glass-bg: rgb(44 44 48 / 0.6);
+  --glass-strong: rgb(40 40 44 / 0.8);
+  --glass-line: rgb(255 255 255 / 0.14);
+  --glass-edge: rgb(255 255 255 / 0.1);
+  --glass-shadow: 0 1px 0 rgb(255 255 255 / 0.14) inset, 0 12px 40px rgb(0 0 0 / 0.5);
+  --scrim: rgb(0 0 0 / 0.5);
+}
+/* the paper keeps working with the "Paper colour" setting */
+:root[data-paper="dark"] :is(.paper, .thumb-page, .sg-paper) { --paper: #1e1e20; --border: rgb(255 255 255 / 0.12); }
+:root[data-paper="light"] :is(.paper, .thumb-page, .sg-paper) { --border: rgb(0 0 0 / 0.1); }
+
+/* ------------------------------------------------------------------ */
+/* 2. Typography                                                       */
+/* ------------------------------------------------------------------ */
+.app {
+  font-family: var(--font);
+  font-size: 14px;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea { font-family: inherit; }
+h1, h2, h3, .land-h1, .land-h2, .faq-title { letter-spacing: -0.03em; }
+.script, .title-sheet, .autocomplete { letter-spacing: normal; } /* the screenplay stays Courier, untouched */
+
+* { scrollbar-width: thin; scrollbar-color: rgb(128 128 138 / 0.4) transparent; }
+
+/* ------------------------------------------------------------------ */
+/* 3. Controls                                                         */
+/* ------------------------------------------------------------------ */
+.btn {
+  padding: 7px 15px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+  box-shadow: 0 0 0 0.5px var(--border), 0 1px 2px rgb(0 0 0 / 0.05);
+  transition: background-color 0.15s var(--ease), box-shadow 0.15s var(--ease), transform 0.12s var(--ease);
+}
+.btn:not(.btn-primary):hover { background: var(--surface-2); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; pointer-events: none; }
+:root.dark .btn:not(.btn-primary) { background: var(--surface-2); box-shadow: 0 0 0 0.5px var(--border); }
+:root.dark .btn:not(.btn-primary):hover { background: color-mix(in srgb, var(--surface-2) 82%, #fff); }
+
+/* Primary: a plain filled button (no wobble, no shine sweep) */
+:root .btn-primary {
+  position: static;
+  overflow: visible;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent-fill);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  box-shadow: 0 1px 2px rgb(120 20 20 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  transition: filter 0.15s var(--ease), transform 0.12s var(--ease);
+}
+.btn-primary > span, .btn-primary svg, :root.dark .btn-primary svg { color: #fff; position: static; }
+.btn-primary::after { display: none; }
+.btn-primary:hover, .btn-primary:hover > * { animation: none; background: var(--accent-fill); filter: brightness(1.08); }
+.btn-primary:active { transform: scale(0.98); filter: brightness(0.96); }
+.btn-primary:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent-fill) 35%, transparent); outline-offset: 2px; }
+.btn.btn-lg { padding: 11px 22px; font-size: 15px; border-radius: 999px; }
+.btn-primary.btn-lg { padding: 12px 26px; }
+a.btn-lg:not(.btn-primary) { background: var(--glass-bg); }
+
+.field-select, .text-input, .dialog input, .dialog textarea, .dialog select {
+  border-radius: 10px;
+  border: 0;
+  background-color: var(--surface-2); /* colour only: selects keep their arrow image */
+  box-shadow: 0 0 0 0.5px var(--border) inset;
+  transition: box-shadow 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+.field-select { background-color: var(--surface); box-shadow: 0 0 0 0.5px var(--border), 0 1px 2px rgb(0 0 0 / 0.04); }
+.text-input:focus, .dialog input:focus, .dialog textarea:focus, .dialog select:focus, .field-select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent), 0 0 0 0.5px var(--accent) inset;
+}
+.doc-title:focus { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); border-color: transparent; }
+kbd { border: 0; border-radius: 5px; background: var(--surface-2); box-shadow: 0 0 0 0.5px var(--border), 0 1px 0 var(--border); }
+
+/* Cards */
+.proj-card, .land-feature, .pr-card, .kind-card {
+  border: 0;
+  border-radius: var(--r-md);
+  box-shadow: 0 0 0 0.5px var(--border), 0 1px 3px rgb(0 0 0 / 0.04);
+}
+.proj-card { transition: box-shadow 0.2s var(--ease), transform 0.2s var(--ease); }
+.proj-card:hover { box-shadow: 0 0 0 0.5px var(--border), 0 10px 28px rgb(0 0 0 / 0.1); transform: translateY(-2px); }
+:root.dark .proj-card:hover { box-shadow: 0 0 0 0.5px var(--border), 0 12px 30px rgb(0 0 0 / 0.5); }
+.proj-card:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+
+/* Menus (the dropdowns of the menu bar): macOS style rows */
+.menu-btn { border-radius: 7px; font-weight: 500; }
+.menu-item { border-radius: 7px; }
+.menu-item:hover, .menu-item:focus-visible { background: var(--accent-fill); color: #fff; }
+.menu-item:hover .menu-check, .menu-item:focus-visible .menu-check { color: #fff; }
+.menu-item:hover kbd, .menu-item:focus-visible kbd { background: rgb(255 255 255 / 0.22); color: #fff; box-shadow: none; }
+.menu-sep { background: var(--glass-edge); }
+
+/* Toolbar of element types: icons with a soft pill on the active one (the
+   old glowing glider and its blur filter are gone) */
+.toolbar-inner::before, .tool-glider { display: none; }
+.toolbar-inner { margin-top: 0; padding: 5px 8px; gap: 2px; }
+.tool { border-radius: 10px; padding: 6px 8px; transition: background-color 0.15s var(--ease), color 0.15s var(--ease); }
+.tool:hover { background: var(--surface-2); }
+.tool:hover .tool-icon svg { transform: none; }
+.tool.active { background: var(--accent-soft); color: var(--accent); }
+:root.dark .tool.active { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+
+/* View switch (Script / Cards / Storyboard / Production): a segmented control with a sliding white thumb */
+.radio-container { padding: 2px; border-radius: 10px; background: var(--surface-2); }
+.radio-container label { padding: 5px 13px; border-radius: 8px; color: var(--muted); transition: color 0.2s var(--ease); }
+.radio-container input:checked + label { color: var(--text); font-weight: 600; }
+.radio-container .glider-container { inset: 2px; height: auto; background: none; }
+.radio-container .glider-container .glider { border-radius: 8px; background: var(--surface); box-shadow: 0 0 0 0.5px var(--border), 0 1px 3px rgb(0 0 0 / 0.12); transition: transform 0.35s var(--ease); }
+:root.dark .radio-container .glider-container .glider { background: color-mix(in srgb, var(--surface-2) 70%, #fff 16%); box-shadow: none; }
+.radio-container .glider-container .glider::before, .radio-container .glider-container .glider::after { display: none; }
+
+/* Sidebar tabs become a segmented control */
+.tabs { margin: 10px 10px 4px; padding: 2px; gap: 2px; border: 0; border-radius: 10px; background: var(--surface-2); }
+.tabs button { border-radius: 8px; }
+.tabs button:hover { background: transparent; color: var(--text); }
+.tabs button.active { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 0 0 0.5px var(--border), 0 1px 3px rgb(0 0 0 / 0.1); }
+:root.dark .tabs button.active { background: color-mix(in srgb, var(--surface-2) 70%, #fff 14%); box-shadow: none; }
+.nav-scene { border-radius: 9px; }
+.nav-scene.active { background: var(--accent-soft); }
+.stat { border-radius: 10px; }
+
+/* Chrome: hairlines instead of heavy borders */
+.topbar, .toolbar, .sidebar, .statusbar { border-color: var(--border); }
+.statusbar { padding: 5px 14px; }
+
+/* The page: like a sheet in Pages / Notes — soft shadow, no border */
+.paper { box-shadow: var(--paper-shadow); border-radius: 3px; }
+
+/* ------------------------------------------------------------------ */
+/* 4. Liquid glass — floating layers only                              */
+/* ------------------------------------------------------------------ */
+/* Solid fallback first; glass where the browser can blur. */
+.menu-pop, .dialog, .autocomplete, .color-pop, .card-menu, .find-bar, .desktop-promo, .tt, .toast {
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.dialog { border-radius: 22px; padding: 22px; }
+.dialog-wide { border-radius: 22px; }
+.menu-pop { border-radius: 14px; padding: 5px; }
+.find-bar { border-radius: 14px; }
+.toast {
+  border-radius: 999px;
+  padding: 9px 18px;
+  background: rgb(30 30 32 / 0.92);
+  color: #fff;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .menu-pop, .dialog, .autocomplete, .color-pop, .card-menu, .find-bar, .desktop-promo, .tt {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow), 0 0 0 0.5px var(--glass-edge);
+  }
+  .dialog { background: var(--glass-strong); }
+  .dialog::backdrop { background: var(--scrim); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .toast {
+    background: rgb(30 30 32 / 0.72);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.12) inset, 0 8px 28px rgb(0 0 0 / 0.3);
+  }
+}
+.dialog::backdrop { background: var(--scrim); }
+/* Reduce transparency (OS setting): back to solid surfaces */
+@media (prefers-reduced-transparency: reduce) {
+  .menu-pop, .dialog, .autocomplete, .color-pop, .card-menu, .find-bar, .desktop-promo, .tt, .land-header {
+    background: var(--surface) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Tooltips: a small glass label instead of the animated card */
+.tt {
+  max-width: 280px;
+  padding: 0;
+  border-radius: 10px;
+  overflow: visible;
+  color: var(--text);
+  filter: none;
+  transform: scale(0.96);
+  opacity: 0;
+  transition: transform 0.16s var(--ease), opacity 0.16s var(--ease);
+  will-change: auto;
+}
+.tt.is-on { transform: none; opacity: 1; animation: none; }
+.tt-inner { padding: 6px 11px; border: 0; border-radius: 10px; background: transparent; gap: 8px; }
+.tt-dot { display: none; }
+.tt-main { color: var(--text); font: 500 12.5px/1.4 var(--font); }
+.tt-sub { color: var(--muted); }
+.tt.is-long .tt-main { font-weight: 400; }
+
+/* The landing header: translucent bar, blurred while the page scrolls under it */
+.land-header {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 0.5px solid var(--glass-edge);
+  box-shadow: 0 1px 0 var(--glass-line) inset;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .land-header { background: var(--surface); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Landing page                                                        */
+/* ------------------------------------------------------------------ */
+/* A still, soft background replaces the WebGL wave grid (about 500 KB of
+   script and a render loop that never stopped). */
+.wave-bg {
+  background:
+    radial-gradient(60% 50% at 12% 8%, rgb(234 104 104 / 0.2), transparent 70%),
+    radial-gradient(50% 45% at 90% 22%, rgb(255 176 140 / 0.2), transparent 70%),
+    radial-gradient(55% 50% at 60% 100%, rgb(190 120 200 / 0.12), transparent 70%),
+    var(--bg);
+}
+.dark .wave-bg {
+  background:
+    radial-gradient(60% 50% at 12% 8%, rgb(246 148 148 / 0.16), transparent 70%),
+    radial-gradient(50% 45% at 90% 22%, rgb(200 90 60 / 0.12), transparent 70%),
+    radial-gradient(55% 50% at 60% 100%, rgb(120 70 170 / 0.12), transparent 70%),
+    var(--bg);
+}
+.wave-veil, .wave-canvas { display: none; }
+
+/* Hero: the same page, with the screenplay decoration turned down */
+.land-h1, .land-h2, .faq-title, .logo-slider__logo { font-family: var(--font); }
+.land-h1 { font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
+.land-h1-line, .land-h1-line:nth-child(2), .land-h1-line:nth-child(3) { margin-left: 0; width: auto; }
+.land-h1-accent { font-style: normal; color: var(--accent); }
+.land-fade, .land-scene { display: none; }
+.land-slug { gap: 0; font-size: 12px; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; }
+.land-kicker { margin: 6px 0 0; font-size: 13px; }
+.land-lead, .land-ctas, .land-dl-note { margin-left: 0; }
+.land-lead { padding-left: 0; border-left: 0; font-size: 18px; line-height: 1.55; max-width: 34rem; }
+.land-h2 { padding-left: 0; text-align: center; max-width: 880px; }
+.land-features .land-slug { justify-content: center; }
+.land-features .land-slug > span:nth-child(2) { flex: 0 1 auto; }
+.land-dl-ver { border: 0; background: var(--accent-soft); font-family: var(--font); font-weight: 600; }
+
+.land-feature {
+  padding: 22px;
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+}
+.land-feature-icon { border-radius: 12px; }
+
+/* The logo card: same card, without the blurred bubbles */
+.tc-circle { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.tc-circle2 { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.land-hero .tc-stage::before { border: 0; box-shadow: 0 30px 60px -30px rgb(85 23 23 / 0.3); }
+
+/* The feature marquee: edges fade with a plain mask, no stack of blur layers */
+.logo-slider__blur { display: none; }
+
+/* FAQ */
+.faq-item { border-color: var(--border); }
+
+/* Landing footer */
+.land-footer { border-top-color: var(--border); }
+
+/* The language selector / theme switch live in the glass header */
+.land-header .field-select { background-color: var(--glass-strong); }
+
+/* ------------------------------------------------------------------ */
+/* 5. Lighter                                                          */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .proj-card, .btn, .btn-primary { transition: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Button hover: a small lift with a growing shadow, a quick press      */
+/* ------------------------------------------------------------------ */
+.btn, .btn-primary, :root.dark .btn-primary {
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.2s ease,
+    filter 0.2s ease;
+}
+@media (hover: hover) {
+  .btn:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 0.5px var(--border), 0 6px 16px rgb(0 0 0 / 0.1);
+  }
+  .btn-primary:not(:disabled):hover {
+    transform: translateY(-1px);
+    filter: brightness(1.07);
+    box-shadow: 0 8px 20px rgb(178 44 44 / 0.34), inset 0 1px 0 rgb(255 255 255 / 0.24);
+  }
+  :root.dark .btn:not(:disabled):hover { box-shadow: 0 0 0 0.5px var(--border), 0 6px 18px rgb(0 0 0 / 0.45); }
+  :root.dark .btn-primary:not(:disabled):hover { box-shadow: 0 8px 22px rgb(198 61 61 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.24); }
+}
+.btn:not(:disabled):active, .btn-primary:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.08s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .btn-primary:hover, .btn:active, .btn-primary:active { transform: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/* "More from Terra": the Terra Media link (URL lives in src/site.ts)   */
+/* ------------------------------------------------------------------ */
+.land-more, .as-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.land-more:hover, .as-more:hover { color: var(--text); }
+.land-more-logo { display: block; height: 20px; width: auto; color: var(--text); }
+.as-tm { display: block; height: 14px; width: auto; color: var(--text); }
+
+/* ------------------------------------------------------------------ */
+/* Landing navbar: stuck to the top, with Download / Ko-fi / GitHub     */
+/* ------------------------------------------------------------------ */
+/* `overflow-x: hidden` on the page turned it into a scroll box and the sticky header
+   never stuck; `clip` cuts the same overflow without that side effect. */
+.landing { overflow-x: clip; }
+/* global.css gives .landing > header position: relative; this must be stronger */
+.landing > .land-header { position: sticky; top: 0; z-index: 30; }
+.nav-actions { display: flex; align-items: center; gap: 6px; margin-right: 4px; }
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 0 0 0.5px var(--border), 0 1px 2px rgb(0 0 0 / 0.04);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s ease;
+}
+.nav-btn svg { width: 15px; height: 15px; flex: none; }
+.nav-btn:nth-child(2) svg { color: #e5484d; }
+.nav-btn:nth-child(3) svg { color: #e2a203; }
+@media (hover: hover) {
+  .nav-btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 0.5px var(--border), 0 6px 16px rgb(0 0 0 / 0.1); }
+}
+.nav-btn:active { transform: scale(0.97); }
+.nav-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 2px; }
+@media (max-width: 1100px) {
+  .nav-btn { width: 34px; padding: 0; justify-content: center; }
+  .nav-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 720px) { .nav-actions { display: none; } }
+@media (hover: none) and (pointer: coarse) { #nav-download { display: none; } }
+
+/* ------------------------------------------------------------------ */
+/* Specs strip                                                         */
+/* ------------------------------------------------------------------ */
+.land-stats { padding-top: 24px; padding-bottom: 8px; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-block: 0.5px solid var(--border);
+}
+.stat-cell { padding: 30px 0 26px 28px; border-left: 0.5px solid var(--border); display: flex; flex-direction: column-reverse; gap: 8px; }
+.stat-cell:first-child { border-left: 0; padding-left: 0; }
+.stat-cell dt { font-size: 15px; color: var(--muted); }
+.stat-cell dd { display: flex; align-items: baseline; gap: 4px; margin: 0; }
+.stat-cell b { font-size: clamp(44px, 6.4vw, 76px); line-height: 1; font-weight: 700; letter-spacing: -0.045em; color: var(--text); font-variant-numeric: tabular-nums; }
+.stat-cell small { font-size: clamp(16px, 2vw, 24px); font-weight: 600; color: var(--muted); letter-spacing: -0.01em; }
+.stats-note { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-cell:nth-child(3) { border-left: 0; padding-left: 0; }
+  .stat-cell:nth-child(n + 3) { border-top: 0.5px solid var(--border); }
+}
+
+/* ------------------------------------------------------------------ */
+/* Get Stanza                                                          */
+/* ------------------------------------------------------------------ */
+.land-get { padding-top: 56px; padding-bottom: 24px; }
+.get-card {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 44px 40px 36px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0;
+  border-radius: 32px;
+  background:
+    radial-gradient(60% 42% at 50% 0%, rgb(178 44 44 / 0.2), transparent 75%),
+    var(--glass-bg);
+  box-shadow: var(--glass-shadow), 0 0 0 0.5px var(--glass-edge);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.get-logo { --logo-h: 44px; margin-bottom: 18px; }
+.get-title { margin: 0; font-size: clamp(40px, 6vw, 64px); line-height: 1; font-weight: 700; letter-spacing: -0.045em; }
+.get-meta { margin: 14px 0 28px; font: 600 12.5px/1.3 'Courier Prime', ui-monospace, monospace; letter-spacing: 0.02em; color: var(--muted); }
+.get-platforms { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.get-plat {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 22px 14px 20px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 0 0 0.5px var(--border);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.get-plat svg { width: 24px; height: 24px; margin-bottom: 8px; }
+.get-plat b { font-size: 15.5px; font-weight: 650; letter-spacing: -0.01em; }
+.get-plat span { font-size: 12px; line-height: 1.4; color: var(--muted); }
+.get-plat.is-main { background: #fff; color: #1d1d1f; box-shadow: 0 10px 34px rgb(178 44 44 / 0.28), 0 0 0 0.5px rgb(0 0 0 / 0.06); }
+.get-plat.is-main span { color: #6e6e73; }
+@media (hover: hover) { .get-plat:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgb(0 0 0 / 0.14), 0 0 0 0.5px var(--border); } .get-plat.is-main:hover { box-shadow: 0 14px 40px rgb(178 44 44 / 0.38), 0 0 0 0.5px rgb(0 0 0 / 0.06); } }
+.get-plat:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 3px; }
+.get-note { margin: 18px 0 0; max-width: 34rem; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.get-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.get-code {
+  width: 100%;
+  margin-top: 28px;
+  text-align: left;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 40%, #000 8%);
+  box-shadow: 0 0 0 0.5px var(--border);
+  overflow: hidden;
+}
+:root.dark .get-code { background: rgb(0 0 0 / 0.38); }
+.get-code-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 0 18px; font: 700 11.5px/1 'Courier Prime', ui-monospace, monospace; letter-spacing: 0.04em; color: var(--muted); }
+.get-copy { padding: 6px 12px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 0.5px var(--border); color: var(--text); font: 600 12px/1 var(--font); }
+.get-copy:hover { background: var(--surface-2); }
+.get-code pre { margin: 0; padding: 16px 18px 8px; overflow-x: auto; font: 700 13px/1.6 'Courier Prime', ui-monospace, monospace; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.get-prompt { color: var(--accent); }
+.get-code p { margin: 0; padding: 0 18px 16px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.get-support { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; font-size: 13.5px; color: var(--muted); }
+.get-kofi { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 9px 18px; font-weight: 600; color: var(--text); }
+.get-kofi svg { width: 15px; height: 15px; color: #e5484d; }
+.get-qris { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 620px) {
+  .get-card { padding: 32px 18px 26px; border-radius: 26px; }
+  .get-platforms { grid-template-columns: 1fr; }
+  .get-plat { grid-template-columns: auto 1fr; justify-items: start; text-align: left; column-gap: 14px; padding: 14px 16px; }
+  .get-plat svg { grid-row: span 2; margin: 0; align-self: center; }
+}
+
+/* GitHub / Ko-fi marks (PNG, made by scripts/make-brand-icons.mjs): the dark theme inverts them */
+.brand-ico { display: block; flex: none; height: 16px; width: auto; }
+:root.dark .brand-ico { filter: invert(1) hue-rotate(180deg); }
+.nav-btn .brand-ico { height: 17px; }
+.get-kofi .brand-ico { height: 18px; }
+.get-plat .brand-ico { height: 26px; margin-bottom: 8px; }
+@media (max-width: 620px) {
+  .get-plat .brand-ico { grid-row: span 2; margin: 0; align-self: center; }
+}

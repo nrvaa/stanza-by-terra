@@ -12,6 +12,8 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Logo from './Logo.astro';
 import TerraInteractive from './TerraInteractive.astro';
+import TerraMedia from './TerraMedia.astro';
+import { GITHUB_URL, KOFI_URL, TERRA_MEDIA_URL } from '../site';
 import { en_ as T } from '../scripts/i18n';
 import tauriConf from '../../src-tauri/tauri.conf.json';
 
@@ -21,9 +23,7 @@ const found = Object.values(
   import.meta.glob<ImageMetadata>('../img/qris.{png,jpg,jpeg,webp}', { eager: true, import: 'default' }),
 );
 const qris = found[0];
-const REPO = 'https://github.com/nrvaa/terra-script';
-/** Donations from outside Indonesia. Set to '' to hide the button. */
-const KOFI_URL = 'https://ko-fi.com/varreladitya';
+const REPO = GITHUB_URL;
 ---
 
 <dialog id="dlg-stanza" class="dialog about-stanza" aria-labelledby="as-title">
@@ -35,6 +35,12 @@ const KOFI_URL = 'https://ko-fi.com/varreladitya';
         <p class="as-tag" data-i18n="ab.tagline">{T('ab.tagline')}</p>
         <p class="as-meta">
           <span data-i18n="ab.version">{T('ab.version')}</span> {version}{' · '}<span class="as-by">by <TerraInteractive id="about-ti" class="as-ti" /></span>
+        </p>
+        <p class="as-meta">
+          <a class="as-more" href={TERRA_MEDIA_URL} target="_blank" rel="noopener">
+            <span data-i18n="land.more">{T('land.more')}</span>
+            <TerraMedia id="about-tm" class="as-tm" />
+          </a>
         </p>
       </div>
     </div>

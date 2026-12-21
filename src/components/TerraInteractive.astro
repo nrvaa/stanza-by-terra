@@ -1,22 +1,19 @@
 ---
 /**
  * Terra Interactive logo (the company behind Stanza), inlined from
- * src/img/Terra Interactive.svg. Its white / light-grey parts become
- * `currentColor`, so it follows the text colour in light and dark themes.
+ * src/img/Terra Interactive.svg. Follows the text colour in light and dark themes
+ * (see scripts/inline-logo.ts).
  */
 import raw from '../img/Terra Interactive.svg?raw';
+import { inlineLogo } from '../scripts/inline-logo';
 
 interface Props {
-  /** Unique per page: prefixes gradient ids so two logos don't clash. */
+  /** Unique per page: prefixes the ids inside the SVG so two logos don't clash. */
   id: string;
   class?: string;
 }
 const { id, class: cls = '' } = Astro.props;
-const svg = raw
-  .replace(/paint(\d+)_linear_85_85/g, `${id}-ti$1`)
-  .replace(/width="1053" height="334" /, '')
-  .replace(/fill="(white|#E1E1E1)"/g, 'fill="currentColor"')
-  .replace('<svg ', `<svg class="${cls}" role="img" aria-label="Terra Interactive" focusable="false" `);
+const svg = inlineLogo(raw, id, cls, 'Terra Interactive');
 ---
 
 <Fragment set:html={svg} />

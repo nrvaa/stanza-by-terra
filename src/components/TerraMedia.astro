@@ -1,0 +1,19 @@
+---
+/**
+ * Terra Media logo, inlined from src/img/Terra Media08.svg (the full logo drawn
+ * in light grey for dark backgrounds). Follows the text colour in light and dark
+ * themes (see scripts/inline-logo.ts).
+ */
+import raw from '../img/Terra Media08.svg?raw';
+import { inlineLogo } from '../scripts/inline-logo';
+
+interface Props {
+  /** Unique per page: prefixes the ids inside the SVG so two logos don't clash. */
+  id: string;
+  class?: string;
+}
+const { id, class: cls = '' } = Astro.props;
+const svg = inlineLogo(raw, id, cls, 'Terra Media');
+---
+
+<Fragment set:html={svg} />

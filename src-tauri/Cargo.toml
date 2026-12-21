@@ -1,6 +1,6 @@
 [package]
 name = "terra-script"
-version = "0.9.0"
+version = "0.9.1"
 description = "Stanza by Terra Interactive — screenwriting and songwriting app"
 authors = ["Terra Interactive"]
 license = ""

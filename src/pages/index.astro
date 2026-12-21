@@ -1,11 +1,14 @@
 ---
 import '../styles/global.css';
-import '@fontsource/space-grotesk/latin-500.css';
-import '@fontsource/space-grotesk/latin-700.css';
+import '../styles/apple.css';
 import HeadBoot from '../components/HeadBoot.astro';
 import Logo from '../components/Logo.astro';
 import Brand from '../components/Brand.astro';
 import TerraInteractive from '../components/TerraInteractive.astro';
+import TerraMedia from '../components/TerraMedia.astro';
+import { GITHUB_URL, KOFI_URL, TERRA_MEDIA_URL } from '../site';
+import ghMark from '../img/brand/github-mark.png';
+import kofiMark from '../img/brand/kofi-mark.png';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import Loader from '../components/Loader.astro';
 import AboutStanza from '../components/AboutStanza.astro';
@@ -18,7 +21,7 @@ const APP_VERSION = tauriConf.version;
 /** Release channel shown with the version ("Beta 1.0.4"); set to '' for a stable release. */
 const RELEASE_CHANNEL = 'Beta';
 const VERSION_LABEL = [RELEASE_CHANNEL, APP_VERSION].filter(Boolean).join(' ');
-/** The name the installer is saved under, e.g. Stanza-Setup-Beta-0.9.0.exe. */
+/** The name the installer is saved under, e.g. Stanza-Setup-Beta-0.9.1.exe. */
 const INSTALLER_NAME = `Stanza-Setup-${VERSION_LABEL.replace(/\s+/g, '-')}.exe`;
 let installerSize = '';
 try {
@@ -26,6 +29,11 @@ try {
 } catch {
   /* no installer in this checkout */
 }
+
+// Numbers in the "specs" strip. Measured on Windows 11 with the desktop app (see the note under the strip);
+// measure again and update these when a release changes them.
+const MEASURED = { memoryMB: 210, idleFps: 0 };
+const BUILD_CMD = `git clone ${GITHUB_URL}.git && cd ${GITHUB_URL.split('/').pop()} && npm install && npm run dev`;
 
 // Structured data: lets search engines show Stanza as a free app, and tie the
 // generic name "Stanza" to Terra Interactive and the old name Terra Script.
@@ -66,9 +74,12 @@ const FAQ = Array.from({ length: 9 }, (_, i) => ({ q: `faq.q${i + 1}` as Key, a:
 
 const icon = (paths: string) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
-// Intro: words that melt into each other (MorphText), then the logo.
-const INTRO_WORDS = ['WRITE', 'REWRITE', 'SHOOT'];
-const INTRO_STEP = 1; // seconds per word
+// Intro: two lines that melt into each other (MorphText), then the logo.
+const INTRO_WORDS = [
+  { text: 'For Filmmakers and Songwriters', logo: false },
+  { text: 'Presents', logo: true }, // the Terra Interactive logo above "Presents"
+];
+const INTRO_STEP = 1.9; // seconds per line (keep INTRO_MS in scripts/landing.ts in step)
 
 // Illustrations for the feature card stack (300×300, coloured by CSS).
 const art = (body: string) => `<svg class="ill" viewBox="0 0 300 300" aria-hidden="true">${body}</svg>`;
@@ -205,7 +216,10 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
       <div class="intro-morph">
         <div class="intro-rotator" style={`--total:${INTRO_WORDS.length * INTRO_STEP}s`}>
           {INTRO_WORDS.map((w, i) => (
-            <span class="intro-word" style={`animation-delay:${0.3 + i * INTRO_STEP}s`}>{w}</span>
+            <span class:list={['intro-word', { 'intro-word-logo': w.logo }]} style={`animation-delay:${0.3 + i * INTRO_STEP}s`}>
+              {w.logo && <TerraInteractive id="intro-ti" class="intro-ti" />}
+              {w.logo ? <span class="intro-presents">{w.text}</span> : w.text}
+            </span>
           ))}
         </div>
       </div>
@@ -218,14 +232,30 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
     <!-- Decide before the first paint whether the intro plays (a file, so the CSP allows it) -->
     <script is:inline src="/intro-boot.js"></script>
 
-    <!-- Wave grid (Three.js) in Terra colours; a soft gradient shows until it loads or without WebGL -->
-    <div class="land-bg wave-bg" id="wave-bg" aria-hidden="true"><div class="wave-veil"></div></div>
+    <!-- Soft still background (CSS gradients; no WebGL) -->
+    <div class="land-bg wave-bg" id="wave-bg" aria-hidden="true"></div>
     <header class="land-header">
       <div class="land-wrap flex items-center gap-3 h-16">
         <a href="/" class="home-link" aria-label="Stanza by Terra Interactive">
           <Brand id="lhdr" large />
         </a>
         <div class="ml-auto flex items-center gap-2">
+          <nav class="nav-actions" aria-label="Stanza">
+            <a href="/downloads/Stanza-Setup.exe" download={INSTALLER_NAME} id="nav-download" class="nav-btn" title={`Stanza ${VERSION_LABEL}`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+              <span data-i18n="nav.download">{T('nav.download')}</span>
+            </a>
+            {KOFI_URL && (
+              <a href={KOFI_URL} class="nav-btn" target="_blank" rel="noopener">
+                <img class="brand-ico" src={kofiMark.src} width={kofiMark.width} height={kofiMark.height} alt="" />
+                <span data-i18n="nav.kofi">{T('nav.kofi')}</span>
+              </a>
+            )}
+            <a href={GITHUB_URL} class="nav-btn" target="_blank" rel="noopener">
+              <img class="brand-ico" src={ghMark.src} width={ghMark.width} height={ghMark.height} alt="" />
+              <span data-i18n="nav.star">{T('nav.star')}</span>
+            </a>
+          </nav>
           <label class="sr-only" for="lang-select" data-i18n="proj.language">{T('proj.language')}</label>
           <select id="lang-select" class="field-select">
             <option value="en">English</option>
@@ -350,6 +380,64 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
       </section>
 
       <!-- FAQ: native <details>, so it works without JavaScript; scripts/faq.ts adds the smooth open/close and one-at-a-time -->
+      <!-- Specs: numbers that were measured, not promised -->
+      <section class="land-wrap land-stats" aria-label={T('stats.label')}>
+        <dl class="stats">
+          <div class="stat-cell"><dt data-i18n="stats.dl">{T('stats.dl')}</dt><dd><b>{installerSize ? installerSize.replace(' MB', '') : '4'}</b><small>MB</small></dd></div>
+          <div class="stat-cell"><dt data-i18n="stats.mem">{T('stats.mem')}</dt><dd><b>~{MEASURED.memoryMB}</b><small>MB</small></dd></div>
+          <div class="stat-cell"><dt data-i18n="stats.idle">{T('stats.idle')}</dt><dd><b>{MEASURED.idleFps}</b><small>fps</small></dd></div>
+          <div class="stat-cell"><dt data-i18n="stats.acc">{T('stats.acc')}</dt><dd><b>0</b></dd></div>
+        </dl>
+        <p class="stats-note" data-i18n="stats.note">{T('stats.note')}</p>
+      </section>
+
+      <!-- Get Stanza -->
+      <section class="land-wrap land-get" id="download" aria-labelledby="get-title">
+        <div class="get-card">
+          <Logo id="get" class="get-logo" size={44} />
+          <h2 id="get-title" class="get-title" data-i18n="get.title">{T('get.title')}</h2>
+          <p class="get-meta">{VERSION_LABEL} · <span data-i18n="get.free">{T('get.free')}</span></p>
+          <div class="get-platforms">
+            <a href="/downloads/Stanza-Setup.exe" download={INSTALLER_NAME} id="get-windows" class="get-plat is-main">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.500 10.500 4.500v7H3zM11.500 4.400 21 3v8.500h-9.500zM3 12.500h7.500v7L3 18.500zM11.500 12.500H21V21l-9.500-1.300z"/></svg>
+              <b>Windows</b>
+              <span>{installerSize || '4 MB'} · <span data-i18n="get.winSub">{T('get.winSub')}</span></span>
+            </a>
+            <a href="/projects" class="get-plat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+              <b data-i18n="get.web">{T('get.web')}</b>
+              <span data-i18n="get.webSub">{T('get.webSub')}</span>
+            </a>
+            <a href={GITHUB_URL} class="get-plat" target="_blank" rel="noopener">
+              <img class="brand-ico" src={ghMark.src} width={ghMark.width} height={ghMark.height} alt="" />
+              <b data-i18n="get.src">{T('get.src')}</b>
+              <span data-i18n="get.srcSub">{T('get.srcSub')}</span>
+            </a>
+          </div>
+          <p class="get-note"><span data-i18n="get.note">{T('get.note')}</span> <a href={`${GITHUB_URL}/releases`} target="_blank" rel="noopener" data-i18n="get.all">{T('get.all')}</a></p>
+
+          <div class="get-code">
+            <div class="get-code-head">
+              <span data-i18n="get.build">{T('get.build')}</span>
+              <button type="button" class="get-copy" data-copy={BUILD_CMD} data-i18n="get.copy">{T('get.copy')}</button>
+            </div>
+            <pre><code><span class="get-prompt" aria-hidden="true">$ </span>{BUILD_CMD}</code></pre>
+            <p data-i18n="get.buildNote">{T('get.buildNote')}</p>
+          </div>
+
+          <div class="get-support">
+            <span data-i18n="get.support">{T('get.support')}</span>
+            {KOFI_URL && (
+              <a href={KOFI_URL} class="btn get-kofi" target="_blank" rel="noopener">
+                <img class="brand-ico" src={kofiMark.src} width={kofiMark.width} height={kofiMark.height} alt="" />
+                <span data-i18n="get.kofi">{T('get.kofi')}</span>
+              </a>
+            )}
+            <a href="#" class="get-qris" data-open-about="donate" data-i18n="get.qris">{T('get.qris')}</a>
+          </div>
+        </div>
+      </section>
+
       <section class="land-wrap land-faq" aria-labelledby="faq-title">
         <p class="land-slug"><span class="land-scene" aria-hidden="true">3</span><span data-i18n="faq.slug">{T('faq.slug')}</span><span class="land-scene" aria-hidden="true">3</span></p>
         <div class="faq">
@@ -372,6 +460,10 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
     <footer class="land-wrap land-footer">
       <span class="land-fadeout" aria-hidden="true">FADE OUT.</span>
       <span class="land-owner"><span>Stanza by</span><TerraInteractive id="foot-ti" class="land-owner-logo" /></span>
+      <a class="land-more" href={TERRA_MEDIA_URL} target="_blank" rel="noopener">
+        <span data-i18n="land.more">{T('land.more')}</span>
+        <TerraMedia id="foot-tm" class="land-more-logo" />
+      </a>
       <span class="land-copy-note">© {new Date().getFullYear()} Terra Interactive</span>
       <span data-i18n="land.footer">{T('land.footer')}</span>
       <a class="land-gh" href="https://github.com/nrvaa/terra-script" target="_blank" rel="noopener">

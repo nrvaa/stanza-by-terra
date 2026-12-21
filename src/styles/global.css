@@ -1812,7 +1812,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; }
 }
 .land-h1 {
   margin-top: 22px;
-  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-family: var(--font);
   font-size: clamp(44px, 7.4vw, 96px);
   line-height: 0.95;
   font-weight: 700;
@@ -1911,7 +1911,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; }
   gap: 10px;
   color: var(--ink);
   opacity: 0.82;
-  font: 600 15.5px/1.2 'Space Grotesk', 'Inter', sans-serif;
+  font: 600 15.5px/1.2 var(--font);
   letter-spacing: -0.01em;
   white-space: nowrap;
   transition: color 0.2s ease, opacity 0.2s ease;
@@ -1943,7 +1943,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; }
   max-width: 880px;
   margin: 16px auto 0;
   padding-left: 22%;
-  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-family: var(--font);
   font-size: clamp(26px, 3.4vw, 38px);
   line-height: 1.1;
   font-weight: 700;
@@ -2517,28 +2517,36 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; }
 .intro-morph,
 .intro-final { grid-area: 1 / 1; }
 .intro-morph {
-  font: 700 clamp(3rem, 14vw, 9.5rem) / 1 'Space Grotesk', Inter, sans-serif;
-  letter-spacing: -0.02em;
+  font: 700 clamp(1.7rem, 5.6vw, 4rem) / 1.12 var(--font);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
   filter: url(#morph-threshold);
   user-select: none;
 }
-.intro-rotator { position: relative; height: 1.2em; min-width: 9ch; }
+.intro-rotator { position: relative; width: min(88vw, 17em); height: 2.4em; }
 .intro-word {
   position: absolute;
   top: 50%;
   left: 50%;
+  width: 100%;
   opacity: 0;
-  white-space: nowrap;
   transform: translate(-50%, -50%);
   animation: morph-word var(--total) ease-in-out both;
 }
 @keyframes morph-word {
   0% { opacity: 0; filter: blur(20px); transform: translate(-50%, -50%) scale(0.8); }
-  5% { opacity: 0.5; filter: blur(10px); }
-  15%, 35% { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); }
-  45% { opacity: 0.5; filter: blur(10px); }
+  6% { opacity: 0.5; filter: blur(10px); }
+  14%, 40% { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); }
+  47% { opacity: 0.5; filter: blur(10px); }
   50%, 100% { opacity: 0; filter: blur(20px); transform: translate(-50%, -50%) scale(1.2); }
 }
+/* "Terra Interactive" logo above "Presents" */
+.intro-word-logo { display: grid; justify-items: center; gap: 0.35em; }
+.intro-ti { height: 1.7em; width: auto; color: #1a1212; }
+.dark .intro-ti { color: #fde9e9; }
+.intro-presents { font-size: 0.55em; letter-spacing: 0.32em; padding-left: 0.32em; }
 .intro-final {
   display: grid;
   justify-items: center;
@@ -2549,7 +2557,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; }
 .intro-logo { --logo-h: clamp(52px, 8vw, 88px); }
 .dark .intro-logo { color: #fde9e9; }
 .intro-sub {
-  font: 500 clamp(0.8rem, 2.4vw, 1.05rem) / 1.4 'Space Grotesk', Inter, sans-serif;
+  font: 500 clamp(0.8rem, 2.4vw, 1.05rem) / 1.4 var(--font);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #888;
@@ -2964,7 +2972,7 @@ body.app.h-screen { height: 100vh; height: 100dvh; }
 .faq-title {
   position: sticky;
   top: 96px;
-  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-family: var(--font);
   font-size: clamp(30px, 4.2vw, 46px);
   line-height: 1.04;
   font-weight: 700;

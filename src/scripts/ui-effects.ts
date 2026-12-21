@@ -27,7 +27,7 @@ export function themeTransition(update: () => void, from?: Element | null) {
   const radius = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)));
   setDynamicStyle(STYLE_ID, `
     ::view-transition-group(root) {
-      animation-duration: 1s;
+      animation-duration: 0.6s;
       animation-timing-function: var(--expo-out);
     }
     ::view-transition-new(root),

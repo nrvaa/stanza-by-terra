@@ -74,8 +74,8 @@ function playLogoCard() {
   setTimeout(() => card.classList.remove('is-on'), 3200);
 }
 
-/* Intro: morphing words, then the logo; shown once per visit. */
-const INTRO_MS = 5400;
+/* Intro: morphing lines, then the logo; shown once per visit. 0.3s + 2 × 1.9s lines + 0.2s, then ~1.9s for the logo. */
+const INTRO_MS = 6200;
 const root = document.documentElement;
 function endIntro() {
   if (!root.classList.contains('intro-on') || root.classList.contains('intro-out')) return;
@@ -89,7 +89,6 @@ function endIntro() {
     root.classList.remove('intro-on', 'intro-out');
     $('#intro').remove();
     playLogoCard();
-    startWaves();
   }, 700);
 }
 if (root.classList.contains('intro-on')) {
@@ -104,44 +103,6 @@ if (root.classList.contains('intro-on')) {
 } else {
   $('#intro').remove();
   playLogoCard();
-  startWaves();
-}
-
-/* Wave grid background (Three.js, loaded after the page is up). */
-function waveTheme() {
-  return root.classList.contains('dark') ? 'dark' : 'light';
-}
-function supportsWebGL() {
-  try {
-    const c = document.createElement('canvas');
-    return Boolean(c.getContext('webgl2') || c.getContext('webgl'));
-  } catch {
-    return false;
-  }
-}
-/** Start the background once the intro is out of the way (keeps the intro smooth). */
-function startWaves() {
-  if (!supportsWebGL()) return;
-  const start = () =>
-    import('./wave-grid')
-      .then(({ mountWaveGrid, TERRA_WAVES }) => {
-        const bg = $('#wave-bg');
-        const small = window.innerWidth < 720;
-        const grid = mountWaveGrid(bg, {
-          theme: TERRA_WAVES[waveTheme()],
-          gridSize: small ? 28 : 40,
-          autoAnimate: !reduced,
-          interactive: !reduced,
-        });
-        requestAnimationFrame(() => bg.classList.add('is-ready'));
-        // Follow the light/dark theme switch.
-        new MutationObserver(() => grid.setTheme(TERRA_WAVES[waveTheme()])).observe(root, { attributes: true, attributeFilter: ['class'] });
-      })
-      .catch(() => {
-        /* the CSS gradient stays as the background */
-      });
-  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 800 });
-  else setTimeout(start, 200);
 }
 
 /* ------------------------------------------------------------------ */
@@ -265,3 +226,17 @@ translate();
   }
   translate();
 })();
+
+/* "Copy" buttons (the build command in the Get Stanza card) */
+for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+      const label = btn.textContent;
+      btn.textContent = t('get.copied');
+      setTimeout(() => (btn.textContent = label), 1600);
+    } catch {
+      /* clipboard blocked: nothing to do */
+    }
+  });
+}

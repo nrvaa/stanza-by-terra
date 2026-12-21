@@ -33,3 +33,6 @@ Desktop.ini
 src/img/IMG_*
 src/img/*.HEIC
 src/img/*.heic
+
+# Design sources: raw exports and unused artwork. Only what the site imports lives in src/img.
+design/
