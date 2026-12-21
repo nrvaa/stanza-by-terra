@@ -7,7 +7,8 @@
 import { applyI18n, getLang, setLang, t, type Key, type Lang } from './i18n';
 import { openAbout } from './about';
 import { setDynamicStyle } from './dyn-style';
-import { saveFile } from './save-file';
+import { isDesktop, saveFile } from './save-file';
+import { clearTheme, openThemes } from './themes';
 import {
   addSongsToAlbum,
   createAlbum,
@@ -99,6 +100,7 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 initThemeSwitches((dark, source) =>
   themeTransition(() => {
+    clearTheme();
     document.documentElement.classList.toggle('dark', dark);
     writeSettings({ theme: dark ? 'dark' : 'light' });
     syncThemeSwitches();
@@ -1161,7 +1163,7 @@ document.addEventListener('keydown', (e) => {
     flushTyping();
     void saveNow();
     if (e.shiftKey) void downloadTerra();
-    else toast(t('toast.saved'));
+    else toast(t(isDesktop() ? 'toast.savedDesktop' : 'toast.saved'));
   } else if (k === 'e' && e.shiftKey) {
     e.preventDefault();
     openExport();
@@ -2149,6 +2151,7 @@ function setTheme(theme: 'light' | 'dark' | 'system') {
   writeSettings({ theme });
   const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
   themeTransition(() => {
+    clearTheme();
     document.documentElement.classList.toggle('dark', dark);
     syncThemeSwitches();
   });
@@ -2242,6 +2245,7 @@ const actions: Record<string, () => void> = {
   'theme-light': () => setTheme('light'),
   'theme-dark': () => setTheme('dark'),
   'theme-system': () => setTheme('system'),
+  themes: () => openThemes(),
   'paper-color-auto': () => setPaperColor('auto'),
   'paper-color-light': () => setPaperColor('light'),
   'paper-color-dark': () => setPaperColor('dark'),

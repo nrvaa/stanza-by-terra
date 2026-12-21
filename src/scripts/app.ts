@@ -39,7 +39,8 @@ import {
   writeUnsaved,
 } from './projects';
 import { buildPrintHtml } from './print';
-import { saveFile } from './save-file';
+import { isDesktop, saveFile } from './save-file';
+import { clearTheme, openThemes, registerThemeMode } from './themes';
 import { PLACEHOLDER_TYPES, applyI18n, getLang, sampleScript, setLang, t, type Key, type Lang } from './i18n';
 import { openAbout } from './about';
 import { setDynamicStyle } from './dyn-style';
@@ -933,11 +934,17 @@ media.addEventListener('change', applySettings);
 /** Change theme with the circular reveal growing from the theme switch. */
 function setTheme(theme: Settings['theme']) {
   themeTransition(() => {
+    clearTheme(); // light / dark / system means the normal Stanza look
     settings.theme = theme;
     applySettings();
   }, document.querySelector('.theme-switch'));
 }
 initThemeSwitches((dark) => setTheme(dark ? 'dark' : 'light'));
+// The Themes dialog (desktop) sets the base mode through the settings kept here.
+registerThemeMode((mode) => {
+  settings.theme = mode;
+  applySettings();
+});
 
 /** Translate the whole UI into the chosen language. */
 function applyLanguage(lang: Lang) {
@@ -1044,6 +1051,8 @@ async function downloadTerra() {
 }
 
 function showStorageNotices(meta: ProjectMeta) {
+  // The desktop app saves on the PC, not in browser storage that can be wiped: no warnings there.
+  if (isDesktop()) return;
   // First visit: explain where scripts live (and ask the browser to keep them).
   if (lsGet(NOTICE_KEY) !== '1') {
     const d = $<HTMLDialogElement>('#dlg-first');
@@ -1476,6 +1485,7 @@ const actions: Record<string, () => void> = {
   'theme-light': () => setTheme('light'),
   'theme-dark': () => setTheme('dark'),
   'theme-system': () => setTheme('system'),
+  themes: () => openThemes(),
   'paper-color-auto': () => ((settings.paperColor = 'auto'), applySettings()),
   'paper-color-light': () => ((settings.paperColor = 'light'), applySettings()),
   'paper-color-dark': () => ((settings.paperColor = 'dark'), applySettings()),
@@ -1628,7 +1638,7 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     editor.flush();
     persist();
-    toast(t(e.shiftKey ? 'toast.downloading' : 'toast.saved'));
+    toast(t(e.shiftKey ? 'toast.downloading' : isDesktop() ? 'toast.savedDesktop' : 'toast.saved'));
     if (e.shiftKey) actions['save-terra']();
   } else if (k === 'e' && e.shiftKey) {
     e.preventDefault();

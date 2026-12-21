@@ -11,6 +11,14 @@
     if (t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches))
       document.documentElement.classList.add('dark');
     if (s.paperColor === 'light' || s.paperColor === 'dark') document.documentElement.dataset.paper = s.paperColor;
+    // Desktop app: a theme from the Themes dialog (its colours, worked out by scripts/themes.ts).
+    if ('__TAURI_INTERNALS__' in window) {
+      var tv = JSON.parse(localStorage.getItem('tewrite:themeVars') || 'null');
+      if (tv && tv.vars) {
+        document.documentElement.classList.toggle('dark', !!tv.dark);
+        for (var k in tv.vars) if (/^--[a-z0-9-]+$/.test(k)) document.documentElement.style.setProperty(k, String(tv.vars[k]));
+      }
+    }
     if (s.lang && s.lang !== 'en') {
       document.documentElement.lang = s.lang;
       document.documentElement.classList.add('i18n-pending');

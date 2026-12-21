@@ -12,11 +12,12 @@ import Loader from '../components/Loader.astro';
 import DesktopPromo from '../components/DesktopPromo.astro';
 import FindBar from '../components/FindBar.astro';
 import AboutStanza from '../components/AboutStanza.astro';
+import ThemeStudio from '../components/ThemeStudio.astro';
 import { ELEMENTS, DUAL_ICON } from '../scripts/types';
 import { en_ as T, type Key } from '../scripts/i18n';
 
-/** webOnly: hidden in the desktop app (shown by desktop-promo.ts). */
-type Item = { key: Key; action: string; kbd?: string; check?: string; raw?: string; webOnly?: boolean } | 'sep';
+/** webOnly: hidden in the desktop app (shown by desktop-promo.ts). desktopOnly: the reverse (shown by themes.ts). */
+type Item = { key: Key; action: string; kbd?: string; check?: string; raw?: string; webOnly?: boolean; desktopOnly?: boolean } | 'sep';
 const menus: { id: string; key: Key; items: Item[] }[] = [
   {
     id: 'file',
@@ -77,6 +78,7 @@ const menus: { id: string; key: Key; items: Item[] }[] = [
       { key: 'm.themeLight', action: 'theme-light', check: 'theme=light' },
       { key: 'm.themeDark', action: 'theme-dark', check: 'theme=dark' },
       { key: 'm.themeSystem', action: 'theme-system', check: 'theme=system' },
+      { key: 'm.themes', action: 'themes', desktopOnly: true },
       'sep',
       { key: 'm.paperAuto', action: 'paper-color-auto', check: 'paperColor=auto' },
       { key: 'm.paperLight', action: 'paper-color-light', check: 'paperColor=light' },
@@ -235,7 +237,8 @@ const hintKey = (type: string) => `hint.${type}` as Key;
                       data-action={it.action}
                       data-check={it.check}
                       data-web-only={it.webOnly}
-                      hidden={it.webOnly}
+                      data-desktop-only={it.desktopOnly}
+                      hidden={it.webOnly || it.desktopOnly}
                     >
                       <span class="menu-check" aria-hidden="true">✓</span>
                       {it.raw ? <span class="flex-1">{it.raw}</span> : <span class="flex-1" data-i18n={it.key}>{T(it.key)}</span>}
@@ -555,12 +558,13 @@ const hintKey = (type: string) => `hint.${type}` as Key;
             <li data-i18n-html={k} set:html={T(k)} />
           ))}
         </ul>
-        <p data-i18n-html="about.p2" set:html={T('about.p2')} />
+        <p data-i18n-html="about.p2" data-i18n-desktop="about.p2Desktop" set:html={T('about.p2')} />
         <div class="flex justify-end pt-2"><button class="btn btn-primary"><span data-i18n="btn.close">{T('btn.close')}</span></button></div>
       </form>
     </dialog>
 
     <AboutStanza />
+    <ThemeStudio />
 
     <div id="print-root" aria-hidden="true"></div>
 

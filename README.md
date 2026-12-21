@@ -7,7 +7,7 @@
 
 ### Screenwriting and songwriting, free and open source
 
-[![Version](https://img.shields.io/badge/version-0.9.1--beta-b22c2c)](https://github.com/nrvaa/terra-script/releases)
+[![Version](https://img.shields.io/badge/version-0.10.0--beta-b22c2c)](https://github.com/nrvaa/terra-script/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-web%20%7C%20Windows-lightgrey)](#download)
 [![Languages](https://img.shields.io/badge/UI-English%20%7C%20Indonesian-green)](#translations)

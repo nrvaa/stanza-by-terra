@@ -1,7 +1,7 @@
 {
   "name": "stanza",
   "type": "module",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "description": "Stanza by Terra Interactive: a free, open-source screenwriting and songwriting app that runs in the browser or as a Windows desktop app.",
   "license": "MIT",
   "author": "Terra Interactive",

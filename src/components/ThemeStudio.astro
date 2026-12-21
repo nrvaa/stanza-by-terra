@@ -1,0 +1,77 @@
+---
+/**
+ * Themes dialog (desktop app only): pick a look, or make one.
+ * The cards and the live preview are built by scripts/themes.ts.
+ */
+import { en_ as T, type Key } from '../scripts/i18n';
+
+const FIELDS: { k: string; key: Key }[] = [
+  { k: 'bg', key: 'th.cBg' },
+  { k: 'surface', key: 'th.cSurface' },
+  { k: 'text', key: 'th.cText' },
+  { k: 'accent', key: 'th.cAccent' },
+  { k: 'paper', key: 'th.cPaper' },
+  { k: 'ink', key: 'th.cInk' },
+];
+---
+
+<dialog id="dlg-themes" class="dialog dialog-wide theme-dlg" aria-labelledby="th-heading">
+  <form method="dialog" class="th-form">
+    <div class="th-head">
+      <h2 id="th-heading" class="text-lg font-semibold" data-i18n="th.title">{T('th.title')}</h2>
+      <button type="button" id="th-close" class="th-x" aria-label={T('th.close')} data-i18n-aria="th.close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <!-- Gallery -->
+    <div class="th-gallery">
+      <p class="th-label" data-i18n="th.builtIn">{T('th.builtIn')}</p>
+      <div class="th-grid" id="th-builtin" role="list"></div>
+      <p class="th-label" data-i18n="th.yours">{T('th.yours')}</p>
+      <div class="th-grid" id="th-custom" role="list"></div>
+    </div>
+
+    <!-- Maker -->
+    <div class="th-maker" hidden>
+      <div class="th-maker-grid">
+        <div class="th-fields">
+          <label class="th-field">
+            <span data-i18n="th.name">{T('th.name')}</span>
+            <input id="th-name" type="text" maxlength="40" autocomplete="off" placeholder={T('th.namePh')} data-i18n-placeholder="th.namePh" />
+          </label>
+          <div class="th-field">
+            <span data-i18n="th.base">{T('th.base')}</span>
+            <div class="th-seg" role="group" aria-label={T('th.base')} data-i18n-aria="th.base">
+              <button type="button" data-base="light" aria-pressed="true" data-i18n="th.baseLight">{T('th.baseLight')}</button>
+              <button type="button" data-base="dark" aria-pressed="false" data-i18n="th.baseDark">{T('th.baseDark')}</button>
+            </div>
+          </div>
+          <div class="th-colors">
+            {FIELDS.map((f) => (
+              <label class="th-color">
+                <input type="color" id={`th-c-${f.k}`} value="#000000" />
+                <span class="th-color-text">
+                  <span data-i18n={f.key}>{T(f.key)}</span>
+                  <code id={`th-hex-${f.k}`}>#000000</code>
+                </span>
+              </label>
+            ))}
+          </div>
+          <p class="th-warn" id="th-warn" role="status" hidden data-i18n="th.lowContrast">{T('th.lowContrast')}</p>
+          <p class="th-note" data-i18n="th.paperNote">{T('th.paperNote')}</p>
+        </div>
+        <div class="th-big" id="th-big" aria-hidden="true"></div>
+      </div>
+      <div class="th-actions">
+        <button type="button" id="th-delete" class="link-btn th-delete mr-auto" hidden data-i18n="th.delete">{T('th.delete')}</button>
+        <button type="button" id="th-cancel" class="btn" data-i18n="th.cancel">{T('th.cancel')}</button>
+        <button type="button" id="th-save" class="btn btn-primary"><span data-i18n="th.save">{T('th.save')}</span></button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  import '../scripts/themes';
+</script>

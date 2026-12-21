@@ -29,9 +29,10 @@ import { emptyAlbum, emptySong, sampleSong, serializeAlbum, serializeSong, type 
 import { chooseNewKind, pickAlbumFor } from './music-dialogs';
 import { applyI18n, getLang, sampleScript, setLang, t, type Lang } from './i18n';
 import { emptyTitlePage } from './types';
-import { saveFile } from './save-file';
+import { isDesktop, saveFile } from './save-file';
 import { initDesktopPromo } from './desktop-promo';
 import { hideLoader, initThemeSwitches, showLoader, syncThemeSwitches, themeTransition } from './ui-effects';
+import { clearTheme } from './themes';
 
 /* -------------------------------------------------------------------- */
 /* Settings shared with the editor                                       */
@@ -83,6 +84,7 @@ const isDark = () => document.documentElement.classList.contains('dark');
 
 initThemeSwitches((dark, source) =>
   themeTransition(() => {
+    clearTheme();
     document.documentElement.classList.toggle('dark', dark);
     writeSettings({ theme: dark ? 'dark' : 'light' });
     syncThemeSwitches();
@@ -142,7 +144,8 @@ const MORE_ICON =
 
 /** Backup status line: warns when the project only lives in this browser. */
 function backupBadge(p: ProjectMeta): string {
-  if (needsBackup(p)) {
+  // The desktop app saves on the PC: no "not backed up" warning there.
+  if (needsBackup(p) && !isDesktop()) {
     const label = p.backedUpAt ? t('proj.bkStale') : t('proj.bkNever');
     return `<p class="proj-bk is-warn"><i aria-hidden="true"></i>${esc(label)}</p>`;
   }

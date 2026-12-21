@@ -6,6 +6,7 @@ import Logo from '../components/Logo.astro';
 import Brand from '../components/Brand.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
 import Loader from '../components/Loader.astro';
+import ThemeStudio from '../components/ThemeStudio.astro';
 import DesktopPromo from '../components/DesktopPromo.astro';
 import { en_ as T } from '../scripts/i18n';
 
@@ -31,6 +32,7 @@ const UPLOAD =
             <option value="en">English</option>
             <option value="id">Bahasa Indonesia</option>
           </select>
+          <button type="button" class="btn proj-themes" data-open-themes data-desktop-only hidden title={T('th.title')} data-i18n-title="th.title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.8-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2Z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10" cy="7.5" r="1.2"/><circle cx="14.5" cy="7.5" r="1.2"/></svg><span data-i18n="th.title">{T('th.title')}</span></button>
           <ThemeSwitch label={T('proj.theme')} />
         </div>
       </div>
@@ -40,7 +42,7 @@ const UPLOAD =
       <div class="proj-head">
         <div class="min-w-0">
           <h1 class="proj-h1" data-i18n="proj.title">{T('proj.title')}</h1>
-          <p class="text-muted mt-1" data-i18n="proj.subtitle">{T('proj.subtitle')}</p>
+          <p class="text-muted mt-1" data-i18n="proj.subtitle" data-i18n-desktop="proj.subtitleDesktop">{T('proj.subtitle')}</p>
         </div>
         <div class="flex gap-2 shrink-0">
           <button type="button" id="btn-import" class="btn btn-icon"><span set:html={UPLOAD} /><span data-i18n="proj.import">{T('proj.import')}</span></button>
@@ -120,5 +122,6 @@ const UPLOAD =
     <script>
       import '../scripts/projects-page';
     </script>
+    <ThemeStudio />
   </body>
 </html>

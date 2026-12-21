@@ -11,6 +11,7 @@ import ThemeSwitch from '../components/ThemeSwitch.astro';
 import Loader from '../components/Loader.astro';
 import FindBar from '../components/FindBar.astro';
 import AboutStanza from '../components/AboutStanza.astro';
+import ThemeStudio from '../components/ThemeStudio.astro';
 import { en_ as T, type Key } from '../scripts/i18n';
 import { SECTION_KINDS } from '../scripts/song';
 
@@ -32,7 +33,7 @@ const ICON = {
 
 /* Menus, like the screenplay editor's, with the songwriting commands.
    only: 'single' / 'album' items show only in that kind of project. */
-type Item = { key: Key; action: string; kbd?: string; check?: string; raw?: string; only?: 'single' | 'album' } | 'sep';
+type Item = { key: Key; action: string; kbd?: string; check?: string; raw?: string; only?: 'single' | 'album'; desktopOnly?: boolean } | 'sep';
 const menus: { id: string; key: Key; items: Item[] }[] = [
   {
     id: 'file',
@@ -101,6 +102,7 @@ const menus: { id: string; key: Key; items: Item[] }[] = [
       { key: 'm.themeLight', action: 'theme-light', check: 'theme=light' },
       { key: 'm.themeDark', action: 'theme-dark', check: 'theme=dark' },
       { key: 'm.themeSystem', action: 'theme-system', check: 'theme=system' },
+      { key: 'm.themes', action: 'themes', desktopOnly: true },
       'sep',
       { key: 'm.paperAuto', action: 'paper-color-auto', check: 'paperColor=auto' },
       { key: 'm.paperLight', action: 'paper-color-light', check: 'paperColor=light' },
@@ -157,7 +159,7 @@ const menus: { id: string; key: Key; items: Item[] }[] = [
                 it === 'sep' ? (
                   <div class="menu-sep" role="separator" />
                 ) : (
-                  <button type="button" class="menu-item" role={it.check ? 'menuitemcheckbox' : 'menuitem'} data-action={it.action} data-check={it.check} data-only={it.only} hidden={!!it.only}>
+                  <button type="button" class="menu-item" role={it.check ? 'menuitemcheckbox' : 'menuitem'} data-action={it.action} data-check={it.check} data-only={it.only} data-desktop-only={it.desktopOnly} hidden={!!it.only || it.desktopOnly}>
                     <span class="menu-check" aria-hidden="true">✓</span>
                     {it.raw ? <span class="flex-1">{it.raw}</span> : <span class="flex-1" data-i18n={it.key}>{T(it.key)}</span>}
                     {it.kbd && <kbd>{it.kbd}</kbd>}
@@ -368,6 +370,7 @@ const menus: { id: string; key: Key; items: Item[] }[] = [
 
     <!-- Shortcuts -->
     <AboutStanza />
+    <ThemeStudio />
 
     <dialog id="dlg-song-help" class="dialog dialog-wide">
       <form method="dialog">

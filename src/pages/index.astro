@@ -26,7 +26,7 @@ const APP_VERSION = tauriConf.version;
 /** Release channel shown with the version ("Beta 1.0.4"); set to '' for a stable release. */
 const RELEASE_CHANNEL = 'Beta';
 const VERSION_LABEL = [RELEASE_CHANNEL, APP_VERSION].filter(Boolean).join(' ');
-/** The name the installer is saved under, e.g. Stanza-Setup-Beta-0.9.1.exe. */
+/** The name the installer is saved under, e.g. Stanza-Setup-Beta-0.10.0.exe. */
 const INSTALLER_NAME = `Stanza-Setup-${VERSION_LABEL.replace(/\s+/g, '-')}.exe`;
 let installerSize = '';
 try {
