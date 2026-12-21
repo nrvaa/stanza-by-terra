@@ -804,14 +804,14 @@ const en = {
   'intro.sub': 'From first draft to final take',
   'intro.skip': 'Skip',
   'land.openApp': 'Open app',
-  'land.kicker': 'Screenwriting, right in your browser',
-  'land.h1': 'Write it. Plan it. Shoot it.',
-  'land.h1a': 'Write it.',
-  'land.h1b': 'Plan it.',
-  'land.h1c': 'Shoot it.',
+  'land.kicker': 'Screenwriting, right in your device.',
+  'land.h1': 'Write your own way',
+  'land.h1a': 'Write',
+  'land.h1b': 'Your',
+  'land.h1c': 'Own way.',
   'land.slug': 'INT. YOUR BROWSER — DAY',
   'land.slug2': 'EXT. THE TOOLKIT — CONTINUOUS',
-  'land.lead': 'Stanza formats your screenplay to industry standard as you type, lays your scenes out as index cards and keeps the take log on set — all saved on your own computer.',
+  'land.lead': 'Stanza formats your screenplay to industry standard as you type, lays your scenes out as index cards and keeps the take log on set. All saved on your own computer.',
   'land.start': 'Start writing',
   'land.continue1': 'Open my project',
   'land.continue': 'Open my {n} projects',
@@ -821,6 +821,13 @@ const en = {
   'land.cardTag': 'screenwriting',
   'land.cardBottom': 'write · plan · shoot',
   'land.featuresTitle': 'Everything a screenplay needs',
+  'shots.title': 'One app, two kinds of writing',
+  'shots.lead': 'A screenplay editor and a songwriting editor in the same window, both formatting as you type.',
+  'shots.tabs': 'Screenshots',
+  'shots.screenplay': 'Screenplay',
+  'shots.song': 'Songwriting',
+  'shots.altScreenplay': 'The Stanza screenplay editor: a formatted scene with dialogue, the scene list on the left and the element toolbar on top.',
+  'shots.altSong': 'The Stanza songwriting editor: verse and chorus with chords above the lyrics, syllable counts, rhyme letters and a sticky note.',
   'land.f1t': 'Industry-standard pages',
   'land.f1d': 'Courier 12pt, correct margins and indents, real page breaks with (MORE) and (CONT’D) — exactly like the PDF.',
   'land.f2t': 'Smart dropdowns',
@@ -2046,15 +2053,15 @@ const id: Record<Key, string> = {
   'intro.sub': 'Dari draft pertama sampai take terakhir',
   'intro.skip': 'Lewati',
   'land.openApp': 'Buka aplikasi',
-  'land.kicker': 'Menulis skenario, langsung di browser',
+  'land.kicker': 'Menulis skenario, langsung di perangkatmu.',
   // The tagline is part of the brand: it stays in English in every language.
-  'land.h1': 'Write it. Plan it. Shoot it.',
-  'land.h1a': 'Write it.',
-  'land.h1b': 'Plan it.',
-  'land.h1c': 'Shoot it.',
+  'land.h1': 'Write your own way',
+  'land.h1a': 'Write',
+  'land.h1b': 'Your',
+  'land.h1c': 'Own way.',
   'land.slug': 'INT. BROWSER KAMU — SIANG',
   'land.slug2': 'EXT. PERLENGKAPAN — LANJUTAN',
-  'land.lead': 'Stanza memformat skenariomu sesuai standar industri saat kamu mengetik, menyusun scene sebagai kartu, dan mencatat take di lokasi syuting — semuanya tersimpan di komputermu sendiri.',
+  'land.lead': 'Stanza memformat skenariomu sesuai standar industri saat kamu mengetik, menyusun scene sebagai kartu, dan mencatat take di lokasi syuting. Semuanya tersimpan di komputermu sendiri.',
   'land.start': 'Mulai menulis',
   'land.continue1': 'Buka proyek saya',
   'land.continue': 'Buka {n} proyek saya',
@@ -2064,6 +2071,13 @@ const id: Record<Key, string> = {
   'land.cardTag': 'screenwriting',
   'land.cardBottom': 'write · plan · shoot',
   'land.featuresTitle': 'Semua yang dibutuhkan sebuah skenario',
+  'shots.title': 'Satu aplikasi, dua jenis tulisan',
+  'shots.lead': 'Editor skenario dan editor lagu dalam satu jendela, dua-duanya merapikan format sambil kamu mengetik.',
+  'shots.tabs': 'Tangkapan layar',
+  'shots.screenplay': 'Skenario',
+  'shots.song': 'Lagu',
+  'shots.altScreenplay': 'Editor skenario Stanza: adegan yang sudah terformat dengan dialog, daftar adegan di kiri, dan toolbar elemen di atas.',
+  'shots.altSong': 'Editor lagu Stanza: verse dan chorus dengan chord di atas lirik, jumlah suku kata, huruf rima, dan catatan tempel.',
   'land.f1t': 'Halaman standar industri',
   'land.f1d': 'Courier 12pt, margin dan indentasi yang benar, pemisah halaman sungguhan dengan (MORE) dan (CONT’D) — persis seperti PDF.',
   'land.f2t': 'Dropdown pintar',
@@ -2523,6 +2537,7 @@ export const en_ = (key: Key) => en[key];
  *  data-i18n-title      → title (+ data-title-suffix)
  *  data-i18n-placeholder→ placeholder
  *  data-i18n-aria       → aria-label
+ *  data-i18n-alt        → alt
  */
 export function applyI18n(root: ParentNode = document) {
   for (const el of root.querySelectorAll<HTMLElement>('[data-i18n]')) el.textContent = t(el.dataset.i18n as Key);
@@ -2533,6 +2548,7 @@ export function applyI18n(root: ParentNode = document) {
     el.setAttribute('placeholder', t(el.dataset.i18nPlaceholder as Key));
   for (const el of root.querySelectorAll<HTMLElement>('[data-i18n-aria]'))
     el.setAttribute('aria-label', t(el.dataset.i18nAria as Key));
+  for (const el of root.querySelectorAll<HTMLElement>('[data-i18n-alt]')) el.setAttribute('alt', t(el.dataset.i18nAlt as Key));
   document.documentElement.lang = current;
 }
 

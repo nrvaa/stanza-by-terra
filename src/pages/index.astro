@@ -3,6 +3,11 @@ import '../styles/global.css';
 import '../styles/apple.css';
 import HeadBoot from '../components/HeadBoot.astro';
 import Logo from '../components/Logo.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import markOnDark from '../img/Frame 25.png';
+import shotScreenplay from '../img/shots/screenplay.png';
+import shotSong from '../img/shots/song.png';
 import Brand from '../components/Brand.astro';
 import TerraInteractive from '../components/TerraInteractive.astro';
 import TerraMedia from '../components/TerraMedia.astro';
@@ -75,6 +80,11 @@ const FAQ = Array.from({ length: 9 }, (_, i) => ({ q: `faq.q${i + 1}` as Key, a:
 const icon = (paths: string) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 // Intro: two lines that melt into each other (MorphText), then the logo.
+const SHOTS: { img: ImageMetadata; tab: Key; alt: Key }[] = [
+  { img: shotScreenplay, tab: 'shots.screenplay', alt: 'shots.altScreenplay' },
+  { img: shotSong, tab: 'shots.song', alt: 'shots.altSong' },
+];
+
 const INTRO_WORDS = [
   { text: 'For Filmmakers and Songwriters', logo: false },
   { text: 'Presents', logo: true }, // the Terra Interactive logo above "Presents"
@@ -235,7 +245,8 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
     <!-- Soft still background (CSS gradients; no WebGL) -->
     <div class="land-bg wave-bg" id="wave-bg" aria-hidden="true"></div>
     <header class="land-header">
-      <div class="land-wrap flex items-center gap-3 h-16">
+      <span class="land-progress" aria-hidden="true"></span>
+      <div class="land-wrap land-nav flex items-center gap-3 h-16">
         <a href="/" class="home-link" aria-label="Stanza by Terra Interactive">
           <Brand id="lhdr" large />
         </a>
@@ -293,31 +304,21 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
           </p>
         </div>
 
-        <!-- 3D glass logo card: adapted from Uiverse.io by Smit-Prajapati, in Terra colours -->
-        <div class="tc-stage">
-          <div class="tc-parent" id="logo-card">
-            <div class="tc-card">
-              <div class="tc-logo" aria-hidden="true">
-                <span class="tc-circle tc-circle1"></span>
-                <span class="tc-circle tc-circle2"></span>
-                <span class="tc-circle tc-circle3"></span>
-                <span class="tc-circle tc-circle4"></span>
-                <span class="tc-circle tc-circle5"><Logo id="lcardmark" variant="mark" class="tc-mark" tone="dark" size={24} /></span>
-              </div>
-              <div class="tc-glass"></div>
-              <div class="tc-content">
-                <Logo id="lcard" class="tc-title" tone="dark" size={34} />
-                <span class="tc-tag" data-i18n="land.cardTag">{T('land.cardTag')}</span>
-                <span class="tc-text" data-i18n="land.cardBottom">{T('land.cardBottom')}</span>
-              </div>
-              <div class="tc-bottom">
-                <div class="tc-icons" aria-hidden="true">
-                  <span class="tc-icon"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 1.5L18.5 9H14zM8 13h8v1.5H8zm0 3h5v1.5H8z"/></svg></span>
-                  <span class="tc-icon"><svg viewBox="0 0 24 24"><path d="M3 5h8v6H3zm10 0h8v6h-8zM3 13h8v6H3zm10 0h8v6h-8z"/></svg></span>
-                  <span class="tc-icon"><svg viewBox="0 0 24 24"><path d="M3 10h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm.3-4.6 15-3.9.9 3.4-15 3.9z"/></svg></span>
-                </div>
-                <a href="/projects" class="tc-more"><span data-i18n="land.openApp">{T('land.openApp')}</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
-              </div>
+        <!-- App icon with two glass cards floating over it; tilts a little toward the pointer -->
+        <div class="hero-art" id="logo-card" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <div class="hero-tilt">
+            <div class="hero-icon">
+              <Image src={markOnDark} alt="" width={480} height={480} class="hero-mark" loading="eager" />
+              <span class="hero-shine"></span>
+            </div>
+            <div class="hero-chip hero-chip-a">
+              <span class="chip-kicker">Scene 12</span>
+              <span class="chip-slug">INT. DINER – NIGHT</span>
+            </div>
+            <div class="hero-chip hero-chip-b">
+              <span class="chip-chords"><b>G</b><b>D</b><b>Em</b><b>C</b></span>
+              <span class="chip-lyric">Streets still shine from evening rain</span>
             </div>
           </div>
         </div>
@@ -347,6 +348,35 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
           </ul>
         </div>
       </div>
+
+      <!-- The app itself: real screenshots in a window that stands up as it scrolls in (apple.css),
+           switching between the two editors on its own while on screen (scroll-fx.ts) -->
+      <section class="land-wrap land-shots" aria-labelledby="shots-title">
+        <h2 id="shots-title" class="land-h2 shots-title" data-i18n="shots.title">{T('shots.title')}</h2>
+        <p class="shots-lead" data-i18n="shots.lead">{T('shots.lead')}</p>
+        <div class="shots" id="shots">
+          <div class="shots-tabs" role="tablist" aria-label={T('shots.tabs')} data-i18n-aria="shots.tabs">
+            {SHOTS.map((s, i) => (
+              <button type="button" role="tab" class:list={['shots-tab', { 'is-active': i === 0 }]} id={`shot-tab-${i}`} aria-controls={`shot-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-shot={i}>
+                <span data-i18n={s.tab}>{T(s.tab)}</span><i class="shots-tab-bar" aria-hidden="true"></i>
+              </button>
+            ))}
+          </div>
+          <div class="shots-stage">
+            <div class="shots-glow" aria-hidden="true"></div>
+            <div class="shots-window">
+              <div class="shots-chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="shots-view">
+                {SHOTS.map((s, i) => (
+                  <figure class:list={['shot', { 'is-on': i === 0 }]} id={`shot-${i}`} role="tabpanel" aria-labelledby={`shot-tab-${i}`} inert={i !== 0}>
+                    <Image src={s.img} alt={T(s.alt)} data-i18n-alt={s.alt} widths={[760, 1280, 1920, 2560]} sizes="(max-width: 1100px) 94vw, 1060px" loading="lazy" decoding="async" />
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section class="land-wrap land-features" aria-labelledby="features-title">
         <p class="land-slug"><span class="land-scene" aria-hidden="true">2</span><span data-i18n="land.slug2">{T('land.slug2')}</span><span class="land-scene" aria-hidden="true">2</span></p>
@@ -393,6 +423,9 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
 
       <!-- Get Stanza -->
       <section class="land-wrap land-get" id="download" aria-labelledby="get-title">
+        <!-- A light runs around the card's edge (a turning conic gradient cut to a ring; only while on screen) -->
+        <div class="get-frame">
+        <div class="get-ring get-ring-glow" aria-hidden="true"><span></span></div>
         <div class="get-card">
           <Logo id="get" class="get-logo" size={44} />
           <h2 id="get-title" class="get-title" data-i18n="get.title">{T('get.title')}</h2>
@@ -435,6 +468,8 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
             )}
             <a href="#" class="get-qris" data-open-about="donate" data-i18n="get.qris">{T('get.qris')}</a>
           </div>
+        </div>
+        <div class="get-ring" aria-hidden="true"><span></span></div>
         </div>
       </section>
 
@@ -481,6 +516,7 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
     <script>
       import '../scripts/landing';
       import '../scripts/faq';
+      import '../scripts/scroll-fx';
     </script>
   </body>
 </html>

@@ -65,13 +65,35 @@ $('#cta-sample').addEventListener('click', async () => {
 });
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const card = $('#logo-card');
 
-/** Logo card animation, played once on arrival; afterwards it runs on hover/focus. */
+/** Hero app icon: a gentle tilt toward the pointer (see .hero-art in apple.css). */
 function playLogoCard() {
-  if (reduced) return;
-  setTimeout(() => card.classList.add('is-on'), 500);
-  setTimeout(() => card.classList.remove('is-on'), 3200);
+  // The hero icon leans a few degrees toward the pointer and its shine follows it.
+  // Only on devices with a mouse, never with reduced motion; nothing runs while idle.
+  const art = document.getElementById('logo-card');
+  const area = art?.closest<HTMLElement>('.land-hero');
+  if (!art || !area || reduced || !window.matchMedia('(hover: hover)').matches) return;
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const apply = () => {
+    frame = 0;
+    art.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
+    art.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
+    art.style.setProperty('--sx', `${(50 + x * 40).toFixed(1)}%`);
+    art.style.setProperty('--sy', `${(30 + y * 40).toFixed(1)}%`);
+  };
+  area.addEventListener('pointermove', (e) => {
+    const r = art.getBoundingClientRect();
+    x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width * 1.2)));
+    y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height * 1.2)));
+    if (!frame) frame = requestAnimationFrame(apply);
+  });
+  area.addEventListener('pointerleave', () => {
+    x = 0;
+    y = 0;
+    if (!frame) frame = requestAnimationFrame(apply);
+  });
 }
 
 /* Intro: morphing lines, then the logo; shown once per visit. 0.3s + 2 × 1.9s lines + 0.2s, then ~1.9s for the logo. */
@@ -239,4 +261,97 @@ for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
       /* clipboard blocked: nothing to do */
     }
   });
+}
+
+/* ------------------------------------------------------------------ */
+/* Specs strip: the numbers count up from 0 the first time it is seen.   */
+/* Get Stanza card: the light around its edge only runs while on screen. */
+/* ------------------------------------------------------------------ */
+const statNums = [...document.querySelectorAll<HTMLElement>('.stat-cell b')];
+if (statNums.length && !reduced && 'IntersectionObserver' in window) {
+  const parts = statNums.map((el) => {
+    const m = (el.textContent ?? '').match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
+    if (!m) return null;
+    const decimals = m[2].split('.')[1]?.length ?? 0;
+    return { el, pre: m[1], value: Number(m[2]), post: m[3], decimals };
+  });
+  const show = (p: NonNullable<(typeof parts)[number]>, v: number) => (p.el.textContent = p.pre + v.toFixed(p.decimals) + p.post);
+  for (const p of parts) if (p) show(p, 0);
+  const strip = document.querySelector('.stats');
+  if (strip) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const start = performance.now();
+        const DURATION = 1400;
+        const tick = (now: number) => {
+          const k = Math.min(1, (now - start) / DURATION);
+          const eased = 1 - Math.pow(1 - k, 4); // fast start, soft landing
+          for (const p of parts) if (p) show(p, p.value * eased);
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(strip);
+  }
+}
+
+const getFrame = document.querySelector('.get-frame');
+if (getFrame && 'IntersectionObserver' in window) {
+  new IntersectionObserver((entries) => {
+    for (const e of entries) getFrame.classList.toggle('is-live', e.isIntersecting);
+  }).observe(getFrame);
+}
+
+/* ------------------------------------------------------------------ */
+/* Screenshots: two tabs. While on screen they take turns on their own; */
+/* the next one comes up when the active tab's bar has filled (CSS, so  */
+/* it pauses off screen and under the pointer). A click ends the turns. */
+/* ------------------------------------------------------------------ */
+const shots = document.getElementById('shots');
+if (shots) {
+  const tabs = [...shots.querySelectorAll<HTMLButtonElement>('.shots-tab')];
+  const panels = [...shots.querySelectorAll<HTMLElement>('.shot')];
+  let cur = 0;
+  const show = (i: number, focus = false) => {
+    cur = (i + tabs.length) % tabs.length;
+    tabs.forEach((tab, k) => {
+      const on = k === cur;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((p, k) => {
+      p.classList.toggle('is-on', k === cur);
+      p.inert = k !== cur;
+    });
+    if (focus) tabs[cur].focus();
+  };
+  const stopAuto = () => shots.classList.remove('is-auto');
+  tabs.forEach((tab, k) =>
+    tab.addEventListener('click', () => {
+      stopAuto();
+      show(k);
+    }),
+  );
+  shots.querySelector('.shots-tabs')?.addEventListener('keydown', (e) => {
+    const key = (e as KeyboardEvent).key;
+    const step = key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    stopAuto();
+    show(cur + step, true);
+  });
+  shots.addEventListener('animationend', (e) => {
+    if ((e as AnimationEvent).animationName === 'shot-progress') show(cur + 1);
+  });
+  if (!reduced) shots.classList.add('is-auto');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      for (const e of entries) shots.classList.toggle('is-live', e.isIntersecting);
+    }, { threshold: 0.35 }).observe(shots);
+  }
 }

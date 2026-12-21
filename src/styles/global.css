@@ -1846,24 +1846,6 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; }
 @media (max-width: 640px), (hover: none) and (pointer: coarse) {
   #cta-download, .land-dl-note { display: none; }
 }
-/* The card sits on the page like a photo dropped on a script: tilted, nudged down. */
-.land-hero .tc-stage { margin-top: 64px; }
-.land-hero .tc-parent { transform: rotate(6deg); transition: transform 0.6s var(--expo-out, ease); }
-.land-hero .tc-parent:hover, .land-hero .tc-parent:focus-within { transform: rotate(0deg); }
-.land-hero .tc-stage::before {
-  /* a soft "paper" sheet behind the card, turned the other way */
-  content: '';
-  position: absolute;
-  width: 270px;
-  height: 320px;
-  border-radius: 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  transform: rotate(-7deg) translate(-26px, 12px);
-  box-shadow: 0 30px 60px -30px rgb(85 23 23 / 0.35);
-  opacity: 0.85;
-}
-.land-hero .tc-stage { position: relative; }
 
 /* Feature slider — adapted from a "LogoSlider" marquee.
    Every item sits in the same grid cell and slides across on its own, delayed
@@ -1973,7 +1955,6 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; }
 @media (max-width: 1240px) { .land-fade { display: none; } }
 @media (max-width: 860px) {
   .land-hero { grid-template-columns: 1fr; padding-top: 40px; gap: 16px; }
-  .land-hero .tc-stage { margin-top: 24px; }
   .land-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .land-h2 { padding-left: 0; }
 }
@@ -1993,151 +1974,8 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; }
   .logo-slider__track { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; height: auto; padding: 8px 16px; }
   .logo-slider__item { width: auto; height: 36px; translate: none; animation: none; }
   .logo-slider__blur { display: none; }
-  .land-hero .tc-parent { transition: none; }
 }
 
-/* 3D glass logo card — adapted from Uiverse.io by Smit-Prajapati, in Terra
-   purple. Tilts on hover/focus (and once on arrival via .is-on). */
-.tc-stage { display: grid; place-items: center; min-height: 340px; }
-.tc-parent {
-  --tc-deep: #7d2222;
-  --tc-ink: #9e2c2c;
-  --tc-ink-soft: rgb(158 44 44 / 0.72);
-  --tc-shadow: 40 14 100;
-  width: 290px;
-  height: 300px;
-  perspective: 1000px;
-}
-.tc-card {
-  position: relative;
-  height: 100%;
-  border-radius: 50px;
-  background: linear-gradient(135deg, #f8a7a7 0%, #b22c2c 100%);
-  transition: all 0.5s ease-in-out;
-  transform-style: preserve-3d;
-  box-shadow: rgb(var(--tc-shadow) / 0) 40px 50px 25px -40px, rgb(var(--tc-shadow) / 0.25) 0 25px 25px -5px;
-}
-.tc-glass {
-  position: absolute;
-  inset: 8px;
-  border-radius: 55px;
-  border-top-right-radius: 100%;
-  background: linear-gradient(0deg, rgb(255 255 255 / 0.35) 0%, rgb(255 255 255 / 0.82) 100%);
-  transform-style: preserve-3d;
-  transform: translate3d(0, 0, 25px);
-  border-left: 1px solid #fff;
-  border-bottom: 1px solid #fff;
-  transition: all 0.5s ease-in-out;
-}
-.tc-content {
-  position: relative;
-  padding: 104px 56px 0 30px;
-  transform: translate3d(0, 0, 26px);
-  color: var(--tc-deep); /* logo wordmark follows currentColor */
-}
-.tc-title { --logo-h: 34px; max-width: 100%; }
-.tc-tag {
-  display: block;
-  margin-top: 14px;
-  color: var(--tc-ink);
-  font-weight: 800;
-  font-size: 12px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-.tc-text { display: block; margin-top: 6px; color: var(--tc-ink-soft); font-size: 14px; }
-.tc-bottom {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  transform-style: preserve-3d;
-  transform: translate3d(0, 0, 26px);
-}
-.tc-icons { display: flex; gap: 10px; transform-style: preserve-3d; }
-.tc-icon {
-  width: 30px;
-  aspect-ratio: 1;
-  background: #fff;
-  border-radius: 50%;
-  display: grid;
-  place-content: center;
-  box-shadow: rgb(var(--tc-shadow) / 0.45) 0 7px 5px -5px;
-}
-.tc-icon:nth-child(1) { transition: transform 0.2s ease-in-out 0.4s, box-shadow 0.2s ease-in-out 0.4s; }
-.tc-icon:nth-child(2) { transition: transform 0.2s ease-in-out 0.6s, box-shadow 0.2s ease-in-out 0.6s; }
-.tc-icon:nth-child(3) { transition: transform 0.2s ease-in-out 0.8s, box-shadow 0.2s ease-in-out 0.8s; }
-.tc-icon svg { width: 15px; fill: var(--tc-ink); }
-.tc-more {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  color: #b22c2c;
-  font-weight: 800;
-  font-size: 12px;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: transform 0.2s ease-in-out;
-}
-.tc-more:hover, .tc-more:focus-visible { transform: translate3d(0, 0, 10px); outline: none; text-decoration: underline; }
-.tc-more svg { height: 15px; width: 15px; fill: none; stroke: currentColor; stroke-width: 3px; }
-.tc-logo { position: absolute; right: 0; top: 0; transform-style: preserve-3d; }
-.tc-circle {
-  display: block;
-  position: absolute;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  box-shadow: rgb(113 37 37 / 0.2) -10px 10px 20px 0;
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
-  background: rgb(248 167 167 / 0.22);
-  transition: all 0.5s ease-in-out;
-}
-.tc-circle1 { width: 170px; transform: translate3d(0, 0, 20px); top: 8px; right: 8px; }
-.tc-circle2 { width: 140px; transform: translate3d(0, 0, 40px); top: 10px; right: 10px; -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px); transition-delay: 0.4s; }
-.tc-circle3 { width: 110px; transform: translate3d(0, 0, 60px); top: 17px; right: 17px; transition-delay: 0.8s; }
-.tc-circle4 { width: 80px; transform: translate3d(0, 0, 80px); top: 23px; right: 23px; transition-delay: 1.2s; }
-.tc-circle5 {
-  width: 50px;
-  transform: translate3d(0, 0, 100px);
-  top: 30px;
-  right: 30px;
-  display: grid;
-  place-content: center;
-  color: #fff;
-  background: rgb(178 44 44 / 0.55);
-  transition-delay: 1.6s;
-}
-.tc-mark { --logo-h: 24px; }
-
-:is(.tc-parent:hover, .tc-parent:focus-within, .tc-parent.is-on) .tc-card {
-  transform: rotate3d(1, 1, 0, 30deg);
-  box-shadow: rgb(var(--tc-shadow) / 0.35) 30px 50px 25px -40px, rgb(var(--tc-shadow) / 0.12) 0 25px 30px 0;
-}
-:is(.tc-parent:hover, .tc-parent:focus-within, .tc-parent.is-on) .tc-icon { transform: translate3d(0, 0, 50px); box-shadow: rgb(var(--tc-shadow) / 0.25) -5px 20px 10px 0; }
-:is(.tc-parent:hover, .tc-parent:focus-within, .tc-parent.is-on) .tc-circle2 { transform: translate3d(0, 0, 60px); }
-:is(.tc-parent:hover, .tc-parent:focus-within, .tc-parent.is-on) .tc-circle3 { transform: translate3d(0, 0, 80px); }
-:is(.tc-parent:hover, .tc-parent:focus-within, .tc-parent.is-on) .tc-circle4 { transform: translate3d(0, 0, 100px); }
-:is(.tc-parent:hover, .tc-parent:focus-within, .tc-parent.is-on) .tc-circle5 { transform: translate3d(0, 0, 120px); }
-
-/* Dark theme: deeper gradient and a smoky glass so the card sits in the night palette */
-:root.dark .tc-parent { --tc-deep: #feecec; --tc-ink: #fabfbf; --tc-ink-soft: rgb(252 217 217 / 0.75); --tc-shadow: 0 0 0; }
-:root.dark .tc-card { background: linear-gradient(135deg, #f69494 0%, #7d2222 100%); }
-:root.dark .tc-glass {
-  background: linear-gradient(0deg, rgb(30 19 19 / 0.45) 0%, rgb(30 19 19 / 0.85) 100%);
-  border-color: rgb(248 167 167 / 0.5);
-}
-:root.dark .tc-icon { background: #341d1d; }
-:root.dark .tc-more { color: #fabfbf; }
-
-@media (max-width: 560px) { .tc-stage { zoom: 0.9; } }
-@media (prefers-reduced-motion: reduce) {
-  .tc-parent, .tc-parent * { transition: none !important; animation: none !important; }
-}
 /* ------------------------------------------------------------------ */
 /* Theme switch — adapted from Uiverse.io by JustCode14                 */
 /* checked = light (sun & cloud), unchecked = dark (moon & stars)       */
@@ -2271,7 +2109,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; }
 .land-copy > :nth-child(5) { animation-delay: 0.5s; }
 .land-copy > :nth-child(6) { animation-delay: 0.58s; }
 .land-copy > :nth-child(7) { animation-delay: 0.66s; }
-.tc-stage { opacity: 0; animation: rise-in 1s var(--expo-out) 0.35s forwards; }
+.hero-art { opacity: 0; animation: rise-in 1s var(--expo-out) 0.35s forwards; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(24px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
 /* gradient sweep on the headline */
 .land-h1 {
@@ -2427,7 +2265,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; }
 
 @media (prefers-reduced-motion: reduce) {
   .land-h1 { animation: none !important; }
-  .land-copy > *, .tc-stage, .land-h1 { animation: none !important; opacity: 1; }
+  .land-copy > *, .hero-art, .land-h1 { animation: none !important; opacity: 1; }
 }
 /* ------------------------------------------------------------------ */
 /* Backup notices & reminders                                          */
@@ -2511,7 +2349,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; }
 .intro-out .intro { opacity: 0; filter: blur(8px); pointer-events: none; }
 .intro-on body { overflow: hidden; }
 /* The landing's own entrance waits for the intro to finish. */
-.intro-on .land-copy > *, .intro-on .tc-stage { animation-play-state: paused; }
+.intro-on .land-copy > *, .intro-on .hero-art { animation-play-state: paused; }
 
 .intro-defs { position: absolute; width: 0; height: 0; pointer-events: none; }
 .intro-morph,

@@ -2,7 +2,7 @@ Stanza by Terra Interactive: open-source licenses
 ==============================================================================
 
 Stanza itself is released under the MIT License (see the LICENSE file in the source repository).
-It includes the following 257 third-party packages, used under their own licenses.
+It includes the following 258 third-party packages, used under their own licenses.
 
   @fontsource/caveat 5.3.0  (OFL-1.1)
   @fontsource/courier-prime 5.3.0  (OFL-1.1)
@@ -104,6 +104,7 @@ It includes the following 257 third-party packages, used under their own license
   json-patch 4.2.0  (MIT/Apache-2.0)
   jsonptr 0.7.1  (MIT OR Apache-2.0)
   keyboard-types 0.8.3  (MIT OR Apache-2.0)
+  lenis 1.3.32  (MIT)
   libc 0.2.191  (MIT OR Apache-2.0)
   litemap 0.8.3  (Unicode-3.0)
   lock_api 0.4.14  (MIT OR Apache-2.0)
@@ -12730,6 +12731,21 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+
+==============================================================================
+lenis 1.3.32
+==============================================================================
+
+The MIT License
+
+Copyright (c) 2024 darkroom.engineering
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
 ==============================================================================
