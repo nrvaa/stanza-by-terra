@@ -4,6 +4,10 @@
 (function () {
   // Desktop app (Tauri): the marketing page isn't needed, go straight to the projects.
   if ('__TAURI_INTERNALS__' in window && location.pathname === '/') location.replace('/projects');
+  // Which download the landing page offers: Windows or Mac visitors see their own button, others see neither.
+  // (iPads say "Macintosh" too; they have touch, a Mac does not.)
+  var ua = navigator.userAgent;
+  document.documentElement.dataset.os = /Windows/.test(ua) ? 'win' : /Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1) ? 'mac' : 'other';
   // Mac app: the window is Liquid Glass behind a transparent page (styles/mac-glass.css, scripts/mac-app.ts).
   if ('__TAURI_INTERNALS__' in window && /Mac/.test(navigator.platform || navigator.userAgent))
     document.documentElement.classList.add('mac-app');

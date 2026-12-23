@@ -10,3 +10,9 @@ export const TERRA_MEDIA_URL = 'https://terramedia.vercel.app';
 export const KOFI_URL = 'https://ko-fi.com/varreladitya';
 /** The source code (GitHub). */
 export const GITHUB_URL = 'https://github.com/nrvaa/terra-script';
+/**
+ * The Mac app. Direct download of the .dmg attached to the newest GitHub release, so the file
+ * must be uploaded to each release under exactly this name (scripts/copy-installer.mjs makes it).
+ */
+export const MAC_DMG_NAME = 'Stanza-mac-arm64.dmg';
+export const MAC_DOWNLOAD_URL = `${GITHUB_URL}/releases/latest/download/${MAC_DMG_NAME}`;

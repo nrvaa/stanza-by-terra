@@ -11,7 +11,7 @@ import shotSong from '../img/shots/song.png';
 import Brand from '../components/Brand.astro';
 import TerraInteractive from '../components/TerraInteractive.astro';
 import TerraMedia from '../components/TerraMedia.astro';
-import { GITHUB_URL, KOFI_URL, TERRA_MEDIA_URL } from '../site';
+import { GITHUB_URL, KOFI_URL, MAC_DOWNLOAD_URL, TERRA_MEDIA_URL } from '../site';
 import ghMark from '../img/brand/github-mark.png';
 import kofiMark from '../img/brand/kofi-mark.png';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
@@ -53,7 +53,7 @@ const STRUCTURED_DATA = {
   image: SITE ? new URL('/og.png', SITE).href : undefined,
   applicationCategory: 'DesignApplication',
   applicationSubCategory: 'Screenwriting and songwriting',
-  operatingSystem: 'Windows 10, Windows 11, Web browser',
+  operatingSystem: 'Windows 10, Windows 11, macOS, Web browser',
   softwareVersion: APP_VERSION,
   downloadUrl: SITE ? new URL('/downloads/Stanza-Setup.exe', SITE).href : undefined,
   license: 'https://opensource.org/licenses/MIT',
@@ -252,7 +252,11 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
         </a>
         <div class="ml-auto flex items-center gap-2">
           <nav class="nav-actions" aria-label="Stanza">
-            <a href="/downloads/Stanza-Setup.exe" download={INSTALLER_NAME} id="nav-download" class="nav-btn" title={`Stanza ${VERSION_LABEL}`}>
+            <a href="/downloads/Stanza-Setup.exe" download={INSTALLER_NAME} id="nav-download" class="nav-btn" data-os-only="win" title={`Stanza ${VERSION_LABEL}`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+              <span data-i18n="nav.download">{T('nav.download')}</span>
+            </a>
+            <a href={MAC_DOWNLOAD_URL} id="nav-download-mac" class="nav-btn" data-os-only="mac" title={`Stanza ${VERSION_LABEL} (Mac)`}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
               <span data-i18n="nav.download">{T('nav.download')}</span>
             </a>
@@ -292,15 +296,23 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
           <p class="land-lead" data-i18n="land.lead">{T('land.lead')}</p>
           <div class="land-ctas">
             <a href="/projects" id="cta-main" class="btn btn-primary btn-lg"><span data-i18n="land.start">{T('land.start')}</span></a>
-            <a href="/downloads/Stanza-Setup.exe" download={INSTALLER_NAME} id="cta-download" class="btn btn-primary btn-lg" title={`Stanza ${VERSION_LABEL}`}>
+            <a href="/downloads/Stanza-Setup.exe" download={INSTALLER_NAME} id="cta-download" class="btn btn-primary btn-lg" data-os-only="win" title={`Stanza ${VERSION_LABEL}`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
               <span data-i18n="land.download">{T('land.download')}</span>
             </a>
+            <a href={MAC_DOWNLOAD_URL} id="cta-download-mac" class="btn btn-primary btn-lg" data-os-only="mac" title={`Stanza ${VERSION_LABEL} (Mac)`}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+              <span data-i18n="dl.macHero">{T('dl.macHero')}</span>
+            </a>
             <button type="button" id="cta-sample" class="btn btn-lg" data-i18n="land.sample">{T('land.sample')}</button>
           </div>
-          <p class="land-dl-note">
+          <p class="land-dl-note" data-os-only="win">
             <span class="land-dl-ver">{VERSION_LABEL}</span>
             <span>{installerSize && `${installerSize} · `}<span data-i18n="land.downloadNote">{T('land.downloadNote')}</span></span>
+          </p>
+          <p class="land-dl-note" data-os-only="mac">
+            <span class="land-dl-ver">{VERSION_LABEL}</span>
+            <span data-i18n="dl.macNote">{T('dl.macNote')}</span>
           </p>
         </div>
 
@@ -431,10 +443,15 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
           <h2 id="get-title" class="get-title" data-i18n="get.title">{T('get.title')}</h2>
           <p class="get-meta">{VERSION_LABEL} · <span data-i18n="get.free">{T('get.free')}</span></p>
           <div class="get-platforms">
-            <a href="/downloads/Stanza-Setup.exe" download={INSTALLER_NAME} id="get-windows" class="get-plat is-main">
+            <a href="/downloads/Stanza-Setup.exe" download={INSTALLER_NAME} id="get-windows" class="get-plat">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.500 10.500 4.500v7H3zM11.500 4.400 21 3v8.500h-9.500zM3 12.500h7.500v7L3 18.500zM11.500 12.500H21V21l-9.500-1.300z"/></svg>
               <b>Windows</b>
               <span>{installerSize || '4 MB'} · <span data-i18n="get.winSub">{T('get.winSub')}</span></span>
+            </a>
+            <a href={MAC_DOWNLOAD_URL} id="get-mac" class="get-plat">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+              <b>macOS</b>
+              <span data-i18n="dl.macSub">{T('dl.macSub')}</span>
             </a>
             <a href="/projects" class="get-plat">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
@@ -447,6 +464,7 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
               <span data-i18n="get.srcSub">{T('get.srcSub')}</span>
             </a>
           </div>
+          <p class="get-note get-mac-note" data-os-only="mac" data-i18n="dl.macOpen">{T('dl.macOpen')}</p>
           <p class="get-note"><span data-i18n="get.note">{T('get.note')}</span> <a href={`${GITHUB_URL}/releases`} target="_blank" rel="noopener" data-i18n="get.all">{T('get.all')}</a></p>
 
           <div class="get-code">

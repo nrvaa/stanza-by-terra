@@ -1844,7 +1844,7 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; }
 }
 /* Phones and tablets can't run the Windows installer. */
 @media (max-width: 640px), (hover: none) and (pointer: coarse) {
-  #cta-download, .land-dl-note { display: none; }
+  #cta-download, #cta-download-mac, .land-dl-note { display: none; }
 }
 
 /* Feature slider — adapted from a "LogoSlider" marquee.

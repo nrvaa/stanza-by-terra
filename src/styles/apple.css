@@ -425,7 +425,11 @@ kbd { border: 0; border-radius: 5px; background: var(--surface-2); box-shadow: 0
   .nav-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 720px) { .nav-actions { display: none; } }
-@media (hover: none) and (pointer: coarse) { #nav-download { display: none; } }
+@media (hover: none) and (pointer: coarse) { #nav-download, #nav-download-mac { display: none; } }
+/* Windows and Mac visitors see their own download button; anything else (Linux, phones, iPad) sees neither.
+   boot.js sets data-os; without it (no script) both show. */
+html[data-os]:not([data-os="win"]) [data-os-only="win"],
+html[data-os]:not([data-os="mac"]) [data-os-only="mac"] { display: none !important; }
 
 /* ------------------------------------------------------------------ */
 /* Specs strip                                                         */
@@ -473,7 +477,8 @@ kbd { border: 0; border-radius: 5px; background: var(--surface-2); box-shadow: 0
 .get-logo { --logo-h: 44px; margin-bottom: 18px; }
 .get-title { margin: 0; font-size: clamp(40px, 6vw, 64px); line-height: 1; font-weight: 700; letter-spacing: -0.045em; }
 .get-meta { margin: 14px 0 28px; font: 600 12.5px/1.3 'Courier Prime', ui-monospace, monospace; letter-spacing: 0.02em; color: var(--muted); }
-.get-platforms { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.get-platforms { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .get-platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .get-plat {
   display: grid;
   justify-items: center;
@@ -490,11 +495,12 @@ kbd { border: 0; border-radius: 5px; background: var(--surface-2); box-shadow: 0
 .get-plat svg { width: 24px; height: 24px; margin-bottom: 8px; }
 .get-plat b { font-size: 15.5px; font-weight: 650; letter-spacing: -0.01em; }
 .get-plat span { font-size: 12px; line-height: 1.4; color: var(--muted); }
-.get-plat.is-main { background: #fff; color: #1d1d1f; box-shadow: 0 10px 34px rgb(178 44 44 / 0.28), 0 0 0 0.5px rgb(0 0 0 / 0.06); }
-.get-plat.is-main span { color: #6e6e73; }
-@media (hover: hover) { .get-plat:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgb(0 0 0 / 0.14), 0 0 0 0.5px var(--border); } .get-plat.is-main:hover { box-shadow: 0 14px 40px rgb(178 44 44 / 0.38), 0 0 0 0.5px rgb(0 0 0 / 0.06); } }
+.get-plat:is(:root:not([data-os="mac"]) #get-windows, :root[data-os="mac"] #get-mac) { background: #fff; color: #1d1d1f; box-shadow: 0 10px 34px rgb(178 44 44 / 0.28), 0 0 0 0.5px rgb(0 0 0 / 0.06); }
+.get-plat:is(:root:not([data-os="mac"]) #get-windows, :root[data-os="mac"] #get-mac) span { color: #6e6e73; }
+@media (hover: hover) { .get-plat:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgb(0 0 0 / 0.14), 0 0 0 0.5px var(--border); } .get-plat:is(:root:not([data-os="mac"]) #get-windows, :root[data-os="mac"] #get-mac):hover { box-shadow: 0 14px 40px rgb(178 44 44 / 0.38), 0 0 0 0.5px rgb(0 0 0 / 0.06); } }
 .get-plat:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 3px; }
 .get-note { margin: 18px 0 0; max-width: 34rem; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.get-mac-note { margin-top: 10px; }
 .get-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .get-code {
   width: 100%;

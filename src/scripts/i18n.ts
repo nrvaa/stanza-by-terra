@@ -836,7 +836,7 @@ const en = {
   // Landing page
   'land.pageTitle': 'Stanza — Free screenwriting & songwriting app',
   'seo.description':
-    'Stanza is a free, open-source screenwriting and songwriting app: industry-standard screenplay formatting, lyrics with chords, and PDF export. In your browser or on Windows, no sign-up.',
+    'Stanza is a free, open-source screenwriting and songwriting app: industry-standard screenplay formatting, lyrics with chords, and PDF export. In your browser, on Windows or on a Mac, no sign-up.',
   'intro.sub': 'From first draft to final take',
   'intro.skip': 'Skip',
   'land.openApp': 'Open app',
@@ -853,6 +853,10 @@ const en = {
   'land.continue': 'Open my {n} projects',
   'land.sample': 'Try the sample script',
   'land.download': 'Download for Windows',
+  'dl.macHero': 'Download for Mac',
+  'dl.macNote': 'Desktop app for Apple Silicon Macs (macOS 11+) · free · works offline',
+  'dl.macSub': 'Apple Silicon · macOS 11+',
+  'dl.macOpen': 'First time you open it on a Mac: System Settings → Privacy & Security → Open Anyway. The app isn’t signed by Apple yet.',
   'land.downloadNote': 'Desktop app for Windows 10/11 · free · works offline',
   'land.cardTag': 'screenwriting',
   'land.cardBottom': 'write · plan · shoot',
@@ -909,7 +913,7 @@ const en = {
   'get.free': 'Free and open source',
   'get.winSub': 'Windows 10/11',
   'get.web': 'Web app',
-  'get.webSub': 'Any browser · Mac, Linux, iPad',
+  'get.webSub': 'Any browser · Intel Mac, Linux, iPad',
   'get.src': 'Source code',
   'get.srcSub': 'MIT · build it yourself',
   'get.note': 'The desktop app and the web app are the same Stanza, and your work stays on your computer in both.',
@@ -938,7 +942,7 @@ const en = {
     'The installer isn’t code-signed yet, because a signing certificate costs money. Windows SmartScreen shows “Windows protected your PC” for any unsigned app: choose <b>More info</b>, then <b>Run anyway</b>. Stanza’s code is open for anyone to read on <a href="https://github.com/nrvaa/terra-script" target="_blank" rel="noopener">GitHub</a>; only download the installer from this site or from GitHub releases.',
   'faq.q5': 'Does it work on Mac, Linux or iPad?',
   'faq.a5':
-    'The desktop app is for Windows 10 and 11 only, for now. The browser version runs in any modern browser, so it works on Mac, Linux and tablets such as the iPad too, and the layout adapts to the screen. On a phone it is fine for quick edits, but a bigger screen is nicer for long scripts.',
+    'The desktop app is for Windows 10 and 11, and for Macs with Apple Silicon (M1 or newer, macOS 11+). On a Mac, the first time you open it go to System Settings → Privacy & Security and choose Open Anyway, because the app isn’t signed by Apple yet. For Intel Macs, Linux and tablets such as the iPad, use the browser version: it runs in any modern browser, and the layout adapts to the screen. On a phone it is fine for quick edits, but a bigger screen is nicer for long scripts.',
   'faq.q6': 'Is Stanza only for screenplays?',
   'faq.a6':
     'No. There is a separate songwriting editor: write lyrics in sections (verse, chorus, bridge…), put chords above the syllables, transpose the whole song, see syllable counts and rhymes, group songs into albums or EPs with cover art, and credit several writers. Open it from the Songs tab on the Projects page.',
@@ -2126,7 +2130,7 @@ const id: Record<Key, string> = {
   'proj.bkOk': 'Di-backup {time}',
   'land.pageTitle': 'Stanza — Aplikasi gratis untuk menulis skenario & lagu',
   'seo.description':
-    'Stanza adalah aplikasi gratis dan open source untuk menulis skenario dan lagu: format skenario standar industri, lirik dengan chord, dan ekspor PDF. Di browser atau Windows, tanpa daftar.',
+    'Stanza adalah aplikasi gratis dan open source untuk menulis skenario dan lagu: format skenario standar industri, lirik dengan chord, dan ekspor PDF. Di browser, Windows, atau Mac, tanpa daftar.',
   'intro.sub': 'Dari draft pertama sampai take terakhir',
   'intro.skip': 'Lewati',
   'land.openApp': 'Buka aplikasi',
@@ -2144,6 +2148,10 @@ const id: Record<Key, string> = {
   'land.continue': 'Buka {n} proyek saya',
   'land.sample': 'Coba naskah contoh',
   'land.download': 'Download untuk Windows',
+  'dl.macHero': 'Download untuk Mac',
+  'dl.macNote': 'Aplikasi desktop untuk Mac Apple Silicon (macOS 11+) · gratis · bisa offline',
+  'dl.macSub': 'Apple Silicon · macOS 11+',
+  'dl.macOpen': 'Pertama kali dibuka di Mac: System Settings → Privacy & Security → Open Anyway. Aplikasinya belum ditandatangani Apple.',
   'land.downloadNote': 'Aplikasi desktop untuk Windows 10/11 · gratis · bisa offline',
   'land.cardTag': 'screenwriting',
   'land.cardBottom': 'write · plan · shoot',
@@ -2200,7 +2208,7 @@ const id: Record<Key, string> = {
   'get.free': 'Gratis dan sumber terbuka',
   'get.winSub': 'Windows 10/11',
   'get.web': 'Aplikasi web',
-  'get.webSub': 'Browser apa pun · Mac, Linux, iPad',
+  'get.webSub': 'Browser apa pun · Mac Intel, Linux, iPad',
   'get.src': 'Kode sumber',
   'get.srcSub': 'MIT · bangun sendiri',
   'get.note': 'Aplikasi desktop dan aplikasi web adalah Stanza yang sama, dan tulisanmu tetap di komputermu di keduanya.',
@@ -2229,7 +2237,7 @@ const id: Record<Key, string> = {
     'Installer belum ditandatangani (code signing) karena sertifikatnya berbayar. Windows SmartScreen menampilkan “Windows protected your PC” untuk aplikasi yang belum ditandatangani: pilih <b>More info</b>, lalu <b>Run anyway</b> (tulisannya mengikuti bahasa Windows-mu). Kode Stanza terbuka untuk dibaca di <a href="https://github.com/nrvaa/terra-script" target="_blank" rel="noopener">GitHub</a>; unduh installer hanya dari situs ini atau dari GitHub releases.',
   'faq.q5': 'Bisa dipakai di Mac, Linux, atau iPad?',
   'faq.a5':
-    'Aplikasi desktop baru tersedia untuk Windows 10 dan 11. Versi browser jalan di browser modern apa pun, jadi bisa juga di Mac, Linux, dan tablet seperti iPad, dengan tampilan yang menyesuaikan layar. Di HP cukup untuk menyunting cepat, tapi layar yang lebih besar lebih nyaman untuk naskah panjang.',
+    'Aplikasi desktop tersedia untuk Windows 10 dan 11, serta Mac dengan Apple Silicon (M1 atau lebih baru, macOS 11+). Di Mac, saat pertama dibuka buka System Settings → Privacy & Security lalu pilih Open Anyway, karena aplikasinya belum ditandatangani Apple. Untuk Mac Intel, Linux, dan tablet seperti iPad, pakai versi browser: jalan di browser modern apa pun, dengan tampilan yang menyesuaikan layar. Di HP cukup untuk menyunting cepat, tapi layar yang lebih besar lebih nyaman untuk naskah panjang.',
   'faq.q6': 'Apakah Stanza hanya untuk skenario?',
   'faq.a6':
     'Tidak. Ada editor lagu tersendiri: tulis lirik per bagian (bait, reff, bridge…), taruh chord di atas suku kata, transpose seluruh lagu, lihat jumlah suku kata dan rima, kelompokkan lagu jadi album atau EP lengkap dengan cover art, dan cantumkan beberapa penulis. Buka dari tab Lagu di halaman Proyek.',
