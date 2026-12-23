@@ -6,6 +6,7 @@
  */
 import type { ScreenplayEditor } from './editor';
 import { getLang, t, type Key } from './i18n';
+import { isMod, keys } from './platform';
 import { newId } from './projects';
 import { TAKE_STATUSES, sceneTakeStatus, type Take, type TakeStatus } from './types';
 
@@ -57,7 +58,7 @@ export function createTakesPanel(
   function statusButtons(tk: Take) {
     return TAKE_STATUSES.map(
       (s) =>
-        `<button type="button" class="tk-status" data-status="${s}" data-set-status="${s}" aria-pressed="${tk.status === s}" title="${esc(t(`take.${s}` as Key))} (Alt+${t(`take.${s}Key` as Key)})">${esc(t(`take.${s}` as Key))}</button>`,
+        `<button type="button" class="tk-status" data-status="${s}" data-set-status="${s}" aria-pressed="${tk.status === s}" title="${esc(t(`take.${s}` as Key))} (${keys(`Alt+${t(`take.${s}Key` as Key)}`)})">${esc(t(`take.${s}` as Key))}</button>`,
     ).join('');
   }
 
@@ -98,7 +99,7 @@ export function createTakesPanel(
           <h2>${esc(t('take.title'))}</h2>
           <p class="tk-scene"><span class="tk-scene-no">${sceneNumber(scene!)}</span>${esc(b.text.toUpperCase() || t('nav.untitledScene'))}</p>
         </div>
-        <button type="button" class="tk-icon" data-close aria-label="${esc(t('btn.close'))}" title="${esc(t('btn.close'))} (Alt+T)">${ICON_X}</button>
+        <button type="button" class="tk-icon" data-close aria-label="${esc(t('btn.close'))}" title="${esc(t('btn.close'))} (${keys('Alt+T')})">${ICON_X}</button>
       </div>
       <div class="tk-summary">
         <span class="tk-chip" ${overall ? `data-status="${overall}"` : ''}>${esc(takes.length === 1 ? t('take.count1') : t('take.count', { n: takes.length }))}</span>
@@ -175,17 +176,18 @@ export function createTakesPanel(
   });
 
   root.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    if (isMod(e) && e.key === 'Enter') {
       e.preventDefault();
       addTake();
       return;
     }
-    // Alt+G / Alt+M / Alt+S rate the take you're typing in.
-    if (e.altKey && !e.ctrlKey && !e.metaKey) {
+    // Alt+G / Alt+M / Alt+S rate the take you're typing in. By physical key (e.code):
+    // on a Mac, Option+G types "©", so e.key isn't the letter.
+    if (e.altKey && !e.ctrlKey && !e.metaKey && e.code.startsWith('Key')) {
       const id = (e.target as HTMLElement).closest<HTMLElement>('.tk-row')?.dataset.id;
       const map: Record<string, TakeStatus> = {};
       for (const s of TAKE_STATUSES) map[t(`take.${s}Key` as Key).toLowerCase()] = s;
-      const status = map[e.key.toLowerCase()];
+      const status = map[e.code.slice(3).toLowerCase()];
       if (id && status) {
         e.preventDefault();
         setStatus(id, status);

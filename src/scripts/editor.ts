@@ -1,5 +1,6 @@
 import { parseFountain, toFountain } from './fountain';
 import { t, type Key } from './i18n';
+import { isMod } from './platform';
 import { parseTerra } from './projects';
 import { concatRuns, expand, hasFlag, readRich, renderRich, shiftRuns, sliceRuns, toggleRange, type Flag } from './rich';
 import {
@@ -899,7 +900,7 @@ export class ScreenplayEditor {
 
   private onKeyDown(e: KeyboardEvent) {
     if (this.composing || e.isComposing) return;
-    const mod = e.ctrlKey || e.metaKey;
+    const mod = isMod(e);
 
     if (!this.ac.hidden) {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {

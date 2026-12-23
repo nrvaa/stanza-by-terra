@@ -1,4 +1,5 @@
 import type { Block, ElType } from './types';
+import { IS_MAC_APP, keys, localizeShortcuts } from './platform';
 
 export type Lang = 'en' | 'id';
 export const LANGS: Lang[] = ['en', 'id'];
@@ -1303,6 +1304,12 @@ const en = {
   'ra.noVoices': 'This browser has no speech voices installed.',
   'ra.unsupported': 'This browser can’t read aloud.',
   'ra.label': 'Read aloud',
+
+  // The desktop app on a Mac: t('x') uses 'xMac' when it exists (see MAC_APP_VARIANT).
+  'toast.savedDesktopMac': 'Saved on this Mac. Press Ctrl+Shift+S to save a .terra copy.',
+  'about.p2DesktopMac':
+    'Your script is saved automatically on this Mac. Use <b>File → Download</b> to keep a .terra copy, or export to <a class="underline" href="https://fountain.io" target="_blank" rel="noopener">Fountain</a> to open it in Final Draft, Highland, WriterSolo and more.',
+  'proj.subtitleDesktopMac': 'Your scripts and songs are saved on this Mac.',
 };
 
 export type Key = keyof typeof en;
@@ -2580,6 +2587,11 @@ const id: Record<Key, string> = {
   'ra.noVoices': 'Browser ini tidak punya suara bawaan.',
   'ra.unsupported': 'Browser ini tidak bisa membacakan teks.',
   'ra.label': 'Bacakan',
+
+  'toast.savedDesktopMac': 'Tersimpan di Mac ini. Tekan Ctrl+Shift+S untuk menyimpan salinan .terra.',
+  'about.p2DesktopMac':
+    'Naskah tersimpan otomatis di Mac ini. Gunakan <b>File → Unduh</b> untuk menyimpan salinan .terra, atau ekspor ke <a class="underline" href="https://fountain.io" target="_blank" rel="noopener">Fountain</a> agar bisa dibuka di Final Draft, Highland, WriterSolo, dan lainnya.',
+  'proj.subtitleDesktopMac': 'Naskah dan lagumu tersimpan di Mac ini.',
 };
 
 const DICT: Record<Lang, Record<Key, string>> = { en, id };
@@ -2591,10 +2603,17 @@ export const setLang = (l: Lang) => {
   current = LANGS.includes(l) ? l : 'en';
 };
 
-/** Translate a key, filling {placeholders}. */
+/** In the Mac app, 'x' is replaced by 'xMac' when the dictionary has one ("this PC" → "this Mac"). */
+const MAC_APP_VARIANT = (key: Key): Key => {
+  const mac = `${key}Mac` as Key;
+  return IS_MAC_APP && mac in en ? mac : key;
+};
+
+/** Translate a key, filling {placeholders}. Shortcuts are written the Mac way on a Mac. */
 export function t(key: Key, vars: Record<string, string | number> = {}, lang: Lang = current): string {
-  const s = DICT[lang][key] ?? DICT.en[key] ?? key;
-  return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
+  const k = MAC_APP_VARIANT(key);
+  const s = DICT[lang][k] ?? DICT.en[k] ?? k;
+  return keys(s.replace(/\{(\w+)\}/g, (_, v) => String(vars[v] ?? '')));
 }
 
 /** English strings for server-side rendering (the static HTML is English). */
@@ -2613,12 +2632,13 @@ export function applyI18n(root: ParentNode = document) {
   for (const el of root.querySelectorAll<HTMLElement>('[data-i18n]')) el.textContent = t(el.dataset.i18n as Key);
   for (const el of root.querySelectorAll<HTMLElement>('[data-i18n-html]')) el.innerHTML = t(el.dataset.i18nHtml as Key);
   for (const el of root.querySelectorAll<HTMLElement>('[data-i18n-title]'))
-    el.title = t(el.dataset.i18nTitle as Key) + (el.dataset.titleSuffix ?? '');
+    el.title = t(el.dataset.i18nTitle as Key) + keys(el.dataset.titleSuffix ?? '');
   for (const el of root.querySelectorAll<HTMLElement>('[data-i18n-placeholder]'))
     el.setAttribute('placeholder', t(el.dataset.i18nPlaceholder as Key));
   for (const el of root.querySelectorAll<HTMLElement>('[data-i18n-aria]'))
     el.setAttribute('aria-label', t(el.dataset.i18nAria as Key));
   for (const el of root.querySelectorAll<HTMLElement>('[data-i18n-alt]')) el.setAttribute('alt', t(el.dataset.i18nAlt as Key));
+  localizeShortcuts(root);
   document.documentElement.lang = current;
 }
 

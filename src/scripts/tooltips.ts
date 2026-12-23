@@ -13,7 +13,7 @@
 const SHOW_DELAY = 380;
 const HIDE_AFTER = 180;
 /** A trailing "(…)" that is a keyboard shortcut. */
-const SHORTCUT = /^(.*?)\s*\(((?:Ctrl|Alt|Shift|Esc|Enter|Tab|F\d|⌘)[^()]*)\)$/;
+const SHORTCUT = /^(.*?)\s*\(((?:Ctrl|Alt|Shift|Esc|Enter|Tab|F\d|⌘|⌥|⇧|⌃)[^()]*)\)$/;
 
 let tip: HTMLElement | null = null;
 /** Popovers (top layer) where the browser has them; a plain fixed box elsewhere. */

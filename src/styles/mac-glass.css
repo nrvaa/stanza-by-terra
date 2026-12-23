@@ -1,0 +1,111 @@
+/* ==================================================================== */
+/* Stanza — Mac app glass layer                                          */
+/*                                                                       */
+/* Only in the desktop app on a Mac (html.mac-app, set by boot.js).      */
+/* The window itself is native Liquid Glass (tauri.macos.conf.json:      */
+/* NSGlassEffectView on macOS 26+, the sidebar material on 11–15), and   */
+/* the page is transparent over it. Following Apple's guidelines, the    */
+/* glass is the control layer — top bar, toolbars, sidebars — while the  */
+/* content layer (the desk and its paper, cards, boards) stays solid so  */
+/* the writing is always easy to read.                                   */
+/* Loaded after apple.css, so these rules win over it.                   */
+/* ==================================================================== */
+
+:root.mac-app {
+  /* a light tint over the glass, so labels stay legible on any wallpaper */
+  --mac-chrome: color-mix(in srgb, var(--surface) 30%, transparent);
+  --mac-side: color-mix(in srgb, var(--surface) 18%, transparent);
+  /* the content layer: nearly opaque, the glass only hints at the edges */
+  --mac-content: color-mix(in srgb, var(--bg) 94%, transparent);
+  /* controls sitting on glass: translucent fills instead of grey blocks */
+  --mac-fill: rgb(0 0 0 / 0.055);
+  --mac-fill-hover: rgb(0 0 0 / 0.085);
+  --mac-thumb: rgb(255 255 255 / 0.92);
+  --mac-hairline: rgb(0 0 0 / 0.1);
+  /* traffic lights: 3 buttons from x = 20 (tauri.macos.conf.json), plus a gap */
+  --mac-lights: 86px;
+}
+:root.mac-app.dark {
+  --mac-chrome: color-mix(in srgb, var(--surface) 34%, transparent);
+  --mac-side: color-mix(in srgb, var(--surface) 22%, transparent);
+  --mac-content: color-mix(in srgb, var(--bg) 95%, transparent);
+  --mac-fill: rgb(255 255 255 / 0.07);
+  --mac-fill-hover: rgb(255 255 255 / 0.11);
+  --mac-thumb: rgb(255 255 255 / 0.16);
+  --mac-hairline: rgb(0 0 0 / 0.45);
+}
+
+/* The page lets the window's glass through. */
+:root.mac-app,
+:root.mac-app body.app { background: transparent; }
+
+/* ------------------------------------------------------------------ */
+/* Control layer: glass                                                */
+/* ------------------------------------------------------------------ */
+:root.mac-app :is(.topbar, .toolbar, .sg-toolbar, .statusbar) {
+  background: var(--mac-chrome);
+  border-color: var(--mac-hairline);
+}
+:root.mac-app :is(.topbar, .toolbar, .sg-toolbar) { border-bottom-width: 0.5px; }
+:root.mac-app .statusbar { border-top-width: 0.5px; }
+
+/* Unified Mac toolbar: 52 px tall, the traffic lights sit at its left. */
+:root.mac-app .topbar > div:first-child { height: 52px; padding-left: var(--mac-lights); }
+/* The projects page centres its header: keep it clear of the traffic lights on narrow windows. */
+:root.mac-app .projects-page .topbar > div:first-child { padding-left: max(1rem, calc(var(--mac-lights) - (100vw - 72rem) / 2)); }
+/* Full screen: no traffic lights, no gap for them. */
+:root.mac-app.mac-fullscreen .topbar > div:first-child { padding-left: 12px; }
+:root.mac-app.mac-fullscreen .projects-page .topbar > div:first-child { padding-left: 1rem; }
+
+/* The projects page scrolls under its sticky header: frosted, like a Mac toolbar over content. */
+:root.mac-app .projects-page .topbar {
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* Sidebars: the glass shows through, as in Finder, Notes or Pages. */
+:root.mac-app :is(.sidebar, .takes-panel) {
+  background: var(--mac-side);
+  border-color: var(--mac-hairline);
+}
+:root.mac-app .sidebar { border-right-width: 0.5px; }
+:root.mac-app .takes-panel { border-left-width: 0.5px; }
+
+/* On narrow windows the sidebar and the takes panel float over the page: thicker, frosted glass. */
+:root.mac-app body.drawer-open .sidebar { background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+@media (max-width: 900px) {
+  :root.mac-app .takes-panel { background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+}
+
+/* Controls on glass: translucent segmented controls, hover fills and selection. */
+:root.mac-app :is(.tabs, .radio-container) { background: var(--mac-fill); }
+:root.mac-app .tabs button.active,
+:root.mac-app .radio-container .glider-container .glider { background: var(--mac-thumb); }
+:root.mac-app.dark .tabs button.active { background: var(--mac-thumb); }
+:root.mac-app :is(.tool, .menu-btn, .sg-tool, .fmt-btn):hover { background: var(--mac-fill-hover); }
+:root.mac-app .menu-btn[aria-expanded="true"] { background: var(--mac-fill-hover); }
+:root.mac-app .nav-scene:hover { background: var(--mac-fill); }
+:root.mac-app .doc-title:hover { background: var(--mac-fill); }
+:root.mac-app .topbar .field-select { background-color: var(--mac-fill); box-shadow: 0 0 0 0.5px var(--mac-hairline); }
+
+/* ------------------------------------------------------------------ */
+/* Content layer: solid                                                */
+/* ------------------------------------------------------------------ */
+:root.mac-app :is(.desk, .board, .storyboard, .production, .sg-desk) { background: var(--mac-content); }
+/* The projects page: the content fills the whole window below the header. */
+:root.mac-app body.projects-page { background: var(--mac-content); }
+
+/* ------------------------------------------------------------------ */
+/* Reduce transparency (System Settings → Accessibility → Display)    */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-transparency: reduce) {
+  :root.mac-app {
+    --mac-chrome: var(--surface);
+    --mac-side: var(--surface);
+    --mac-content: var(--bg);
+  }
+  :root.mac-app,
+  :root.mac-app body.app { background: var(--bg); }
+  :root.mac-app .projects-page .topbar { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

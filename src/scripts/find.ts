@@ -6,6 +6,7 @@
  */
 import type { ScreenplayEditor } from './editor';
 import { t } from './i18n';
+import { isMod } from './platform';
 import { matchCase as followCase } from './rename';
 import { paintHighlight, textIndex } from './tagger';
 
@@ -230,7 +231,7 @@ export function initFind(ctx: FindCtx) {
   });
 
   bar.addEventListener('keydown', (e) => {
-    const mod = e.ctrlKey || e.metaKey;
+    const mod = isMod(e);
     if (e.key === 'Escape') {
       e.preventDefault();
       e.stopPropagation();

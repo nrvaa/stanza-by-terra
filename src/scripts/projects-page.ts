@@ -30,6 +30,7 @@ import { chooseNewKind, pickAlbumFor } from './music-dialogs';
 import { applyI18n, getLang, sampleScript, setLang, t, type Lang } from './i18n';
 import { emptyTitlePage } from './types';
 import { isDesktop, saveFile } from './save-file';
+import { isMod } from './platform';
 import { initDesktopPromo } from './desktop-promo';
 import { hideLoader, initThemeSwitches, showLoader, syncThemeSwitches, themeTransition } from './ui-effects';
 import { clearTheme } from './themes';
@@ -456,7 +457,7 @@ document.addEventListener('mousedown', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeCardMenu();
-  const mod = e.ctrlKey || e.metaKey;
+  const mod = isMod(e);
   if (mod && e.key.toLowerCase() === 'o') {
     e.preventDefault();
     fileInput.click();

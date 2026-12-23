@@ -8,6 +8,7 @@ import { applyI18n, getLang, setLang, t, type Key, type Lang } from './i18n';
 import { openAbout } from './about';
 import { setDynamicStyle } from './dyn-style';
 import { isDesktop, saveFile } from './save-file';
+import { findStep, isMod, isReplaceKey } from './platform';
 import { clearTheme, openThemes } from './themes';
 import {
   addSongsToAlbum,
@@ -665,7 +666,7 @@ function onKeyDown(e: KeyboardEvent) {
   if (!f || e.isComposing) return;
   const s = section(f.sec)!;
   const l = s.lines[f.line];
-  const mod = e.ctrlKey || e.metaKey;
+  const mod = isMod(e);
   const start = el.selectionStart ?? 0;
   const end = el.selectionEnd ?? 0;
   const collapsed = start === end;
@@ -775,6 +776,13 @@ function onKeyDown(e: KeyboardEvent) {
 /** Typing chords overwrites the spaces ahead instead of pushing later chords right. */
 function onBeforeInput(e: InputEvent) {
   const el = e.target as HTMLInputElement;
+  // Undo / Redo from the Mac's Edit menu (or the right-click menu): our own history,
+  // like ⌘Z / Ctrl+Z. Sticky notes keep the browser's undo, as in the key handler.
+  if ((e.inputType === 'historyUndo' || e.inputType === 'historyRedo') && !el.closest?.('.sn')) {
+    e.preventDefault();
+    e.inputType === 'historyUndo' ? undo() : redo();
+    return;
+  }
   if (el.dataset.f !== 'chords' || e.inputType !== 'insertText' || !e.data || e.isComposing) return;
   const a = el.selectionStart ?? 0;
   const b = el.selectionEnd ?? 0;
@@ -1107,7 +1115,7 @@ document.querySelector('.sg-toolbar')!.addEventListener('click', (e) => {
 const KIND_BY_KEY = new Map(SECTION_KINDS.map((k) => [k.key, k.kind]));
 
 document.addEventListener('keydown', (e) => {
-  const mod = e.ctrlKey || e.metaKey;
+  const mod = isMod(e);
   if (document.querySelector('dialog[open]')) return;
   if (e.key === 'Escape' && openMenu) return closeMenus();
   if (e.altKey && !mod && e.code.startsWith('Digit')) {
@@ -1123,17 +1131,23 @@ document.addEventListener('keydown', (e) => {
     addNote();
     return;
   }
-  if (e.key === 'F3' && !mod && !e.altKey) {
+  const step = findStep(e);
+  if (step) {
     e.preventDefault();
     if (findBar.hidden) openFind();
-    else stepFind(e.shiftKey ? -1 : 1);
+    else stepFind(step);
+    return;
+  }
+  if (isReplaceKey(e)) {
+    e.preventDefault();
+    openFind(true);
     return;
   }
   if (!mod || e.altKey) return;
   const k = e.key.toLowerCase();
-  if ((k === 'f' || k === 'h') && !e.shiftKey) {
+  if (k === 'f' && !e.shiftKey) {
     e.preventDefault();
-    openFind(k === 'h');
+    openFind(false);
     return;
   }
   // Typing in a sticky note or the find bar keeps the browser's own undo.
@@ -1971,7 +1985,7 @@ findInput.addEventListener('input', () => {
   refreshFind(true);
 });
 findBar.addEventListener('keydown', (e) => {
-  const mod = e.ctrlKey || e.metaKey;
+  const mod = isMod(e);
   if (e.key === 'Escape') {
     e.preventDefault();
     e.stopPropagation();

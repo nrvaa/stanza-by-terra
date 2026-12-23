@@ -40,6 +40,7 @@ import {
 } from './projects';
 import { buildPrintHtml } from './print';
 import { isDesktop, saveFile } from './save-file';
+import { findStep, isMod, isReplaceKey } from './platform';
 import { clearTheme, openThemes, registerThemeMode } from './themes';
 import { PLACEHOLDER_TYPES, applyI18n, getLang, sampleScript, setLang, t, type Key, type Lang } from './i18n';
 import { openAbout } from './about';
@@ -1579,7 +1580,7 @@ window.addEventListener('blur', () => setAltHints(false));
 const KEY_TYPES = new Map(ELEMENTS.filter((e) => e.key).map((e) => [e.key!, e.type]));
 
 document.addEventListener('keydown', (e) => {
-  const mod = e.ctrlKey || e.metaKey;
+  const mod = isMod(e);
   if (e.key === 'Escape' && openMenu) {
     closeMenus();
     return;
@@ -1608,16 +1609,22 @@ document.addEventListener('keydown', (e) => {
       return;
     }
   }
-  if (e.key === 'F3' && !mod && !e.altKey) {
+  const step = findStep(e);
+  if (step) {
     e.preventDefault();
-    e.shiftKey ? finder.prev() : finder.next();
+    step < 0 ? finder.prev() : finder.next();
+    return;
+  }
+  if (isReplaceKey(e)) {
+    e.preventDefault();
+    finder.open(true);
     return;
   }
   if (!mod || e.altKey) return;
   const k = e.key.toLowerCase();
-  if ((k === 'f' || k === 'h') && !e.shiftKey) {
+  if (k === 'f' && !e.shiftKey) {
     e.preventDefault();
-    finder.open(k === 'h');
+    finder.open(false);
     return;
   }
   // In card view the editor isn't focused, so handle undo/redo here

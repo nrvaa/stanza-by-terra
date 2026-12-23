@@ -10,6 +10,7 @@
  * a list of operations, so undo/redo simply replays them.
  */
 import { t, type Key } from './i18n';
+import { isMod, keys } from './platform';
 
 type DrawTool = 'pencil' | 'brush' | 'marker' | 'eraser';
 type ShapeTool = 'line' | 'arrow' | 'rect' | 'ellipse';
@@ -158,7 +159,7 @@ export function openSketch(opts: SketchOptions): Promise<Blob | null> {
     return `<button type="button" class="sk-btn" data-tool="${tool}" aria-pressed="false" title="${esc(label)} (${key})" aria-label="${esc(label)}">${ICONS[tool]}</button>`;
   };
   const actBtn = (act: string, key: Key, shortcut = '') =>
-    `<button type="button" class="sk-btn" data-act="${act}" title="${esc(t(key))}${shortcut ? ` (${shortcut})` : ''}" aria-label="${esc(t(key))}">${ICONS[act]}</button>`;
+    `<button type="button" class="sk-btn" data-act="${act}" title="${esc(t(key))}${shortcut ? ` (${keys(shortcut)})` : ''}" aria-label="${esc(t(key))}">${ICONS[act]}</button>`;
   d.innerHTML = `
     <div class="sk-shell">
       <header class="sk-head">
@@ -530,7 +531,7 @@ export function openSketch(opts: SketchOptions): Promise<Blob | null> {
     });
     d.addEventListener('keydown', (e) => {
       if ((e.target as HTMLElement).tagName === 'INPUT' && (e.target as HTMLInputElement).type !== 'range') return;
-      const mod = e.ctrlKey || e.metaKey;
+      const mod = isMod(e);
       const k = e.key.toLowerCase();
       if (mod && k === 'z') {
         e.preventDefault();

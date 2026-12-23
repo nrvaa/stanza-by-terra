@@ -4,6 +4,9 @@
 (function () {
   // Desktop app (Tauri): the marketing page isn't needed, go straight to the projects.
   if ('__TAURI_INTERNALS__' in window && location.pathname === '/') location.replace('/projects');
+  // Mac app: the window is Liquid Glass behind a transparent page (styles/mac-glass.css, scripts/mac-app.ts).
+  if ('__TAURI_INTERNALS__' in window && /Mac/.test(navigator.platform || navigator.userAgent))
+    document.documentElement.classList.add('mac-app');
   // Apply theme, paper colour and language before paint to avoid a flash.
   try {
     var s = JSON.parse(localStorage.getItem('tewrite:settings') || '{}');
