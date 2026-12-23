@@ -15,4 +15,6 @@ export const GITHUB_URL = 'https://github.com/nrvaa/terra-script';
  * must be uploaded to each release under exactly this name (scripts/copy-installer.mjs makes it).
  */
 export const MAC_DMG_NAME = 'Stanza-mac-arm64.dmg';
+/** For a Mac that says the app is "damaged": removes the download quarantine mark. Shown (with a Copy button) in the Get Stanza card. */
+export const MAC_UNQUARANTINE_CMD = 'xattr -cr /Applications/Stanza.app';
 export const MAC_DOWNLOAD_URL = `${GITHUB_URL}/releases/latest/download/${MAC_DMG_NAME}`;

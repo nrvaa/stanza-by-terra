@@ -501,6 +501,23 @@ html[data-os]:not([data-os="mac"]) [data-os-only="mac"] { display: none !importa
 .get-plat:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: 3px; }
 .get-note { margin: 18px 0 0; max-width: 34rem; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
 .get-mac-note { margin-top: 10px; }
+/* "Mac says it's blocked or damaged?": plain steps, the Terminal line only as the second way */
+.get-mac-help { width: 100%; max-width: 34rem; margin-top: 12px; text-align: left; border-radius: 14px; background: color-mix(in srgb, var(--surface) 55%, transparent); box-shadow: 0 0 0 0.5px var(--border); }
+.get-mac-help summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; font-size: 13.5px; font-weight: 600; cursor: pointer; list-style: none; }
+.get-mac-help summary::-webkit-details-marker { display: none; }
+.get-mac-help summary::after { content: ''; flex: none; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); rotate: 45deg; translate: 0 -2px; transition: rotate 0.25s var(--ease), translate 0.25s var(--ease); }
+.get-mac-help[open] summary::after { rotate: 225deg; translate: 0 2px; }
+.get-mac-help summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: -3px; border-radius: 14px; }
+.get-mac-help-body { padding: 0 16px 16px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.get-mac-help-body p { margin: 0 0 10px; }
+.get-help-h { margin-top: 14px !important; color: var(--text); font-weight: 650; }
+.get-mac-help-body ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; list-style: decimal; }
+.get-mac-help-body li::marker { color: var(--text); font-weight: 650; }
+.get-mac-help-body b { color: var(--text); font-weight: 600; }
+.get-cmd-row { list-style: none; margin-left: -22px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--bg) 40%, #000 8%); box-shadow: 0 0 0 0.5px var(--border); }
+:root.dark .get-cmd-row { background: rgb(0 0 0 / 0.38); }
+.get-cmd { min-width: 0; overflow-wrap: anywhere; font: 700 12.5px/1.5 'Courier Prime', ui-monospace, monospace; color: var(--text); user-select: all; }
+.get-cmd-row .get-copy { flex: none; }
 .get-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .get-code {
   width: 100%;

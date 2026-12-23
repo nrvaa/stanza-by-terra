@@ -11,7 +11,7 @@ import shotSong from '../img/shots/song.png';
 import Brand from '../components/Brand.astro';
 import TerraInteractive from '../components/TerraInteractive.astro';
 import TerraMedia from '../components/TerraMedia.astro';
-import { GITHUB_URL, KOFI_URL, MAC_DOWNLOAD_URL, TERRA_MEDIA_URL } from '../site';
+import { GITHUB_URL, KOFI_URL, MAC_DOWNLOAD_URL, MAC_UNQUARANTINE_CMD, TERRA_MEDIA_URL } from '../site';
 import ghMark from '../img/brand/github-mark.png';
 import kofiMark from '../img/brand/kofi-mark.png';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
@@ -465,6 +465,26 @@ const features: { t: Key; d: Key; b: Key; icon: string }[] = [
             </a>
           </div>
           <p class="get-note get-mac-note" data-os-only="mac" data-i18n="dl.macOpen">{T('dl.macOpen')}</p>
+          <!-- Plain steps first (no Terminal); the command is only for the "damaged" message -->
+          <details class="get-mac-help" data-os-only="mac">
+            <summary><span data-i18n="dl.helpTitle">{T('dl.helpTitle')}</span></summary>
+            <div class="get-mac-help-body">
+              <p data-i18n="dl.helpIntro">{T('dl.helpIntro')}</p>
+              <p class="get-help-h" data-i18n="dl.helpA">{T('dl.helpA')}</p>
+              <ol>
+                <li data-i18n-html="dl.helpA1" set:html={T('dl.helpA1')} />
+                <li data-i18n-html="dl.helpA2" set:html={T('dl.helpA2')} />
+                <li data-i18n-html="dl.helpA3" set:html={T('dl.helpA3')} />
+              </ol>
+              <p class="get-help-h" data-i18n="dl.helpB">{T('dl.helpB')}</p>
+              <ol>
+                <li data-i18n-html="dl.helpB1" set:html={T('dl.helpB1')} />
+                <li data-i18n-html="dl.helpB2" set:html={T('dl.helpB2')} />
+                <li class="get-cmd-row"><code class="get-cmd">{MAC_UNQUARANTINE_CMD}</code><button type="button" class="get-copy" data-copy={MAC_UNQUARANTINE_CMD} data-i18n="get.copy">{T('get.copy')}</button></li>
+                <li data-i18n-html="dl.helpB3" set:html={T('dl.helpB3')} />
+              </ol>
+            </div>
+          </details>
           <p class="get-note"><span data-i18n="get.note">{T('get.note')}</span> <a href={`${GITHUB_URL}/releases`} target="_blank" rel="noopener" data-i18n="get.all">{T('get.all')}</a></p>
 
           <div class="get-code">
